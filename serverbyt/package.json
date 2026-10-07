@@ -1,0 +1,14 @@
+{
+  "name": "fiitjee-serverbyt-hosting",
+  "version": "1.0.0",
+  "description": "Production static & SPA web server for Serverbyt Cloud Hosting",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {},
+  "private": true
+}
