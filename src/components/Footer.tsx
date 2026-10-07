@@ -192,7 +192,7 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button onClick={() => onNavigate('centers-section')} className="hover:text-white transition-colors text-left">
-                  Hyderabad (Kukatpally & Saifabad)
+                  Hyderabad (Madhapur)
                 </button>
               </li>
               <li>

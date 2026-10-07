@@ -176,7 +176,7 @@ export const DEFAULT_CENTRE_EXAMS: Record<string, CentreExamConfig> = {
     venues: [
       {
         name: 'FIITJEE Hyderabad (Madhapur)',
-        address: 'Plot No 34, VIP Hills, Silicon Valley, Madhapur, Hyderabad 500081',
+        address: "H No: 1-98/7/17, Plot No: 17, Sy No: 74 & 75, Jai Hind Road, Beside Season's Swimming Pool, Madhapur, Hyderabad, Telangana- 500081",
         phone: '9247551761'
       }
     ],

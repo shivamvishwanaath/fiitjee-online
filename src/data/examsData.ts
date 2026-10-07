@@ -101,7 +101,7 @@ export const BIG_BANG_EXAM: AdmissionExam = {
     { city: 'Bhubaneswar', phone: '7682041257', address: 'MBS PUBLIC SCHOOL, PLOT NO 4 ,UNIT -9, BUDHA MANDIR COMPLEX ,BHUBANESWAR-751022' },
     { city: 'Ranchi',       phone: '9835155509' },
     { city: 'Dwarka',       phone: '8527208022' },
-    { city: 'Hyderabad (Madhapur)', phone: '9247551761' }
+    { city: 'Hyderabad (Madhapur)', phone: '9247551761', address: "H No: 1-98/7/17, Plot No: 17, Sy No: 74 & 75, Jai Hind Road, Beside Season's Swimming Pool, Madhapur, Hyderabad, Telangana- 500081" }
   ],
   year: '2026',
   registrationOpen: true,

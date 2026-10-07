@@ -445,17 +445,17 @@ export const CENTERS: CenterLocation[] = [
     pincode: '400058'
   },
   {
-    id: 'hyderabad-kukatpally',
+    id: 'hyderabad-madhapur',
     city: 'Hyderabad',
     state: 'Telangana',
-    name: 'FIITJEE Kukatpally Centre',
-    address: 'Plot No. 22 to 24, MIG, Housing Board Colony, Phase-1, Kukatpally, Hyderabad',
-    phone: ['040-66777000', '040-66777001'],
-    email: 'kukatpally@fiitjee.com',
+    name: 'FIITJEE Madhapur Centre',
+    address: "H No: 1-98/7/17, Plot No: 17, Sy No: 74 & 75, Jai Hind Road, Beside Season's Swimming Pool, Madhapur, Hyderabad, Telangana- 500081",
+    phone: ['9247551761'],
+    email: 'fiitjee.hyderabad@fiitjee.online',
     isNationalHub: true,
     programsOffered: ['Integrated College Program', 'PINNACLE', 'Two Year Classroom', 'ASCENT'],
     timing: 'Mon - Sun: 8:00 AM - 8:00 PM',
-    pincode: '500072'
+    pincode: '500081'
   },
   {
     id: 'bengaluru-hsr',

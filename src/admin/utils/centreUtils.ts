@@ -97,9 +97,9 @@ export const CENTRES_CONFIG: Record<string, CentreProfile> = {
     email: 'fiitjee.hyderabad@fiitjee.online',
     stateCode: '[S.C-36]',
     stateName: 'Telangana',
-    address: 'Plot No. 22 & 23, Vittal Rao Nagar, Madhapur, Hyderabad, 500081 [S.C-36]',
-    controllingOffice: 'Hyderabad - FIITJEE Ltd., Plot No. 22 & 23, Vittal Rao Nagar, Madhapur, Hyderabad-500081 Ph: 9247551761 [92]',
-    testCentreDisplay: 'HYDERABAD - FIITJEE MADHAPUR CENTRE, Near Durgam Cheruvu Metro, Madhapur, Hyderabad [920]',
+    address: "H No: 1-98/7/17, Plot No: 17, Sy No: 74 & 75, Jai Hind Road, Beside Season's Swimming Pool, Madhapur, Hyderabad, Telangana- 500081 [S.C-36]",
+    controllingOffice: "Hyderabad - FIITJEE Ltd., H No: 1-98/7/17, Plot No: 17, Sy No: 74 & 75, Jai Hind Road, Beside Season's Swimming Pool, Madhapur, Hyderabad, Telangana- 500081 Ph: 9247551761 [92]",
+    testCentreDisplay: "HYDERABAD - FIITJEE MADHAPUR CENTRE, H No: 1-98/7/17, Plot No: 17, Sy No: 74 & 75, Jai Hind Road, Beside Season's Swimming Pool, Madhapur, Hyderabad-500081 [920]",
     helplinePhone: '9247551761',
     phoneNumbers: ['9247551761']
   }
@@ -204,7 +204,7 @@ export function resolveCanonicalCentreId(input?: any): string {
   }
   if (clean.includes('dwarka') || clean.includes('delhi')) return 'dwarka';
   if (clean.includes('ranchi') || clean.includes('lalpur') || clean.includes('doranda')) return 'ranchi';
-  if (clean.includes('hyderabad') || clean.includes('madhapur') || clean.includes('hyd')) return 'hyderabad';
+  if (clean.includes('hyderabad') || clean.includes('madhapur') || clean.includes('hyd') || clean.includes('jaihind') || clean.includes('seasons')) return 'hyderabad';
   if (clean.includes('bhubaneswar') || clean.includes('mbs') || clean.includes('budha') || clean.includes('infocity') || clean.includes('odisha') || clean.includes('bbsr')) return 'bhubaneswar';
   return clean;
 }
