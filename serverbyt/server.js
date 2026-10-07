@@ -67,11 +67,12 @@ function serveFile(filePath, res, isSpaFallback = false) {
 
   // Cache headers
   if (ext === '.html' || isSpaFallback) {
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400');
   } else if (filePath.includes(path.sep + 'assets' + path.sep)) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
   } else {
-    res.setHeader('Cache-Control', 'public, max-age=86400');
+    // Images, fonts, and static assets: 7 days browser, 30 days CDN
+    res.setHeader('Cache-Control', 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400');
   }
 
   res.setHeader('Content-Type', contentType);
