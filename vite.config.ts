@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import fs from 'fs';
 import { defineConfig, type Plugin } from 'vite';
 import dotenv from 'dotenv';
 import { createCashfreeOrder, verifyCashfreeOrder } from './server/cashfreeHandler.js';
@@ -10,8 +11,42 @@ dotenv.config();
 function cashfreeDevPlugin(): Plugin {
   return {
     name: 'cashfree-dev-middleware',
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const cleanUrl = (req.url || '').split('?')[0];
+        if (
+          cleanUrl === '/bhubaneswar' ||
+          cleanUrl === '/bhubaneswar/' ||
+          (cleanUrl.startsWith('/bhubaneswar/') && !path.extname(cleanUrl))
+        ) {
+          const bbsrIndex = path.resolve(__dirname, 'dist/bhubaneswar/index.html');
+          if (fs.existsSync(bbsrIndex)) {
+            res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+            res.statusCode = 200;
+            res.end(fs.readFileSync(bbsrIndex, 'utf8'));
+            return;
+          }
+        }
+        next();
+      });
+    },
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
+        // Serve FIITJEE Bhubaneswar 12-Suite OS SPA for /bhubaneswar and /bhubaneswar/* sub-paths
+        const cleanUrl = (req.url || '').split('?')[0];
+        if (
+          cleanUrl === '/bhubaneswar' ||
+          cleanUrl === '/bhubaneswar/' ||
+          (cleanUrl.startsWith('/bhubaneswar/') && !path.extname(cleanUrl))
+        ) {
+          const bbsrIndex = path.resolve(__dirname, 'public/bhubaneswar/index.html');
+          if (fs.existsSync(bbsrIndex)) {
+            res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+            res.statusCode = 200;
+            res.end(fs.readFileSync(bbsrIndex, 'utf8'));
+            return;
+          }
+        }
         // Create Cashfree Order Endpoint
         if (req.url === '/api/create-cashfree-order' && req.method === 'POST') {
           let body = '';

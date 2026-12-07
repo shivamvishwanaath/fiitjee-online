@@ -33,58 +33,28 @@ export const UpcomingOpportunities: React.FC<UpcomingOpportunitiesProps> = ({
         {/* 4 Opportunities Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12">
           
-          {/* Card 1: FTRE */}
-          <div className="bg-white border border-slate-200/80 shadow-md hover:shadow-xl transition-all p-6 flex flex-col justify-between rounded-tl-[40px] rounded-br-[12px] rounded-tr-[12px] rounded-bl-[12px]">
-            <div className="space-y-4">
-              <div className="inline-block px-2.5 py-0.5 bg-red-50 text-[#ED1C24] border border-red-200 text-[9px] font-black uppercase tracking-wider rounded">
-                National Standard Test
-              </div>
-              <h3 className="text-xl font-black text-[#141414] leading-snug">
-                Talent Reward Exam (FTRE)
-              </h3>
-              <p className="text-xs text-slate-600 font-semibold leading-relaxed">
-                The absolute benchmark test for students aiming for JEE Main, JEE Advanced, and scholastic excellence. Earn national rankings and scholarship packages.
-              </p>
-              <div className="pt-1 text-[11px] font-bold text-slate-500 space-y-1">
-                <div>Target: <strong className="text-slate-800">Class VI, VII, VIII, IX, X, XI & XII</strong></div>
-                <div className="flex items-center gap-1.5 text-[#ED1C24]">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>Exam Date: 28th December 2025</span>
-                </div>
-              </div>
-            </div>
-            <div className="pt-5">
-              <button
-                onClick={onOpenFtreModal}
-                className="w-full py-2.5 bg-[#ED1C24] hover:bg-[#d6171e] text-white font-black text-xs uppercase tracking-widest rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <span>Register Now</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Card 2: Big Bang Edge Test (Featured spotlight card with dark theme & scaling) */}
+          {/* Card 1: FTRE 2026 (Featured spotlight card with dark theme & scaling) */}
           <div className="bg-[#141414] text-white border border-neutral-800 shadow-2xl hover:shadow-neutral-900/40 transition-all p-6 flex flex-col justify-between rounded-tr-[40px] rounded-bl-[40px] rounded-tl-[12px] rounded-br-[12px] lg:-translate-y-4 lg:scale-[1.03] z-10 relative">
             <div className="absolute -top-3 right-6 bg-[#ED1C24] text-white text-[8px] font-black px-3 py-0.5 rounded-full uppercase tracking-widest shadow-md">
-              Featured Test
+              Featured Flagship Test
             </div>
             <div className="space-y-4">
               <div className="inline-block px-2.5 py-0.5 bg-white/10 text-amber-300 border border-white/20 text-[9px] font-black uppercase tracking-wider rounded">
-                Aptitude & Potential
+                National Standard Test
               </div>
               <h3 className="text-xl font-black text-white leading-snug">
-                Big Bang Edge Test
+                FTRE 2026 (Talent Reward Exam)
               </h3>
               <p className="text-xs text-neutral-400 font-semibold leading-relaxed">
-                A 360° diagnostic check. Tailor-made to check logical thinking, analytical skills, and readiness for national competitive studies.
+                The absolute benchmark diagnostic test for JEE Main, JEE Advanced, NEET, CUET & Olympiads. Win Cash Scholarships & up to 100% Tuition Waivers.
               </p>
               <div className="pt-1 text-[11px] font-bold text-neutral-400 space-y-1">
                 <div>Target: <strong className="text-white">Class V, VI, VII, VIII, IX, X & XI</strong></div>
                 <div className="flex items-center gap-1.5 text-amber-300 font-black">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>Dates: 11th & 18th Oct 2026</span>
+                  <span>Dates: 13th &amp; 27th Dec 2026</span>
                 </div>
+                <div className="text-[10px] text-slate-400">Sundays · Offline &amp; Proctored Online</div>
               </div>
             </div>
             <div className="pt-5">
@@ -92,7 +62,38 @@ export const UpcomingOpportunities: React.FC<UpcomingOpportunitiesProps> = ({
                 onClick={() => onOpenBigBangModal()}
                 className="w-full py-2.5 bg-[#ED1C24] hover:bg-[#d6171e] text-white font-black text-xs uppercase tracking-widest rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <span>Register Now</span>
+                <span>Register for FTRE 2026</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Card 2: Big Bang Edge Test (Concluded — Archive) */}
+          <div className="bg-white border border-slate-200/80 shadow-md hover:shadow-xl transition-all p-6 flex flex-col justify-between rounded-tl-[40px] rounded-br-[12px] rounded-tr-[12px] rounded-bl-[12px]">
+            <div className="space-y-4">
+              <div className="inline-block px-2.5 py-0.5 bg-slate-100 text-slate-600 border border-slate-300 text-[9px] font-black uppercase tracking-wider rounded">
+                Concluded · Results Out
+              </div>
+              <h3 className="text-xl font-black text-[#141414] leading-snug">
+                Big Bang Edge Test 2026
+              </h3>
+              <p className="text-xs text-slate-600 font-semibold leading-relaxed">
+                October 2026 cycle has concluded. Missed BBET? Register now for the upcoming <strong className="text-[#002147]">FTRE 2026 on 13th &amp; 27th December 2026</strong>!
+              </p>
+              <div className="pt-1 text-[11px] font-bold text-slate-500 space-y-1">
+                <div>Target: <strong className="text-slate-800">Class V, VI, VII, VIII, IX, X & XI</strong></div>
+                <div className="flex items-center gap-1.5 text-slate-500">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Held on: 11th & 18th Oct 2026</span>
+                </div>
+              </div>
+            </div>
+            <div className="pt-5">
+              <button
+                onClick={() => onNavigate('/ftre-2026')}
+                className="w-full py-2.5 bg-[#002147] hover:bg-[#001733] text-white font-black text-xs uppercase tracking-widest rounded-full shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>Explore FTRE 2026</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -108,13 +109,13 @@ export const UpcomingOpportunities: React.FC<UpcomingOpportunitiesProps> = ({
                 Dronacharya - 1
               </h3>
               <p className="text-xs text-slate-600 font-semibold leading-relaxed">
-                Unlock specialized mentoring streams. Tailor-made diagnostics to establish deep logic and precision concepts before the session commencement.
+                Unlock specialized mentoring streams. Tailor-made diagnostics to establish deep logic and precision concepts before the 2027 session commencement.
               </p>
               <div className="pt-1 text-[11px] font-bold text-slate-500 space-y-1">
                 <div>Target: <strong className="text-slate-800">Class VI, VII, VIII, IX, X, XI & XII</strong></div>
                 <div className="flex items-center gap-1.5 text-[#ED1C24]">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>Exam Date: 8th February 2026</span>
+                  <span>Upcoming: February 2027</span>
                 </div>
               </div>
             </div>
@@ -145,7 +146,7 @@ export const UpcomingOpportunities: React.FC<UpcomingOpportunitiesProps> = ({
                 <div>Target: <strong className="text-slate-800">Class VI, VII, VIII, IX, X, XI & XII</strong></div>
                 <div className="flex items-center gap-1.5 text-[#ED1C24]">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>Dates: 29th March & 5th April 2026</span>
+                  <span>Upcoming: March – April 2027</span>
                 </div>
               </div>
             </div>

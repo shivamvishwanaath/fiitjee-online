@@ -203,7 +203,7 @@ export const AdminDashboard: React.FC = () => {
             <h3 className="font-bold text-sm text-[#002147] uppercase tracking-wide">
               Recent Applications ({centre?.name || 'Centre'})
             </h3>
-            <p className="text-[11px] text-slate-500">Latest students registered for Big Bang Edge Test 2026</p>
+            <p className="text-[11px] text-slate-500">Latest students registered for FTRE 2026 & Admission Tests</p>
           </div>
           <button
             onClick={() => navigate('/admin/registrations')}

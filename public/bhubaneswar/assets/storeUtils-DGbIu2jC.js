@@ -1,0 +1,1 @@
+function a(n,c){let r=n;const o=new Set,s=()=>{o.forEach(e=>{try{e()}catch(t){console.error("Store listener error:",t)}})};return{subscribe(e){return o.add(e),()=>{o.delete(e)}},getSnapshot(){return r},set(e){const t=typeof e=="function"?e(r):e;t!==r&&(r=t,s())},clear(){r=n,s()}}}export{a as c};

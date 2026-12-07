@@ -27,9 +27,9 @@ export const BigBangInlineBanner: React.FC<BigBangInlineBannerProps> = ({
           </div>
           <div>
             <h3 className="text-base font-black text-white uppercase tracking-tight leading-snug">
-              Big Bang Edge Test — 11th & 18th Oct 2026
+              FTRE 2026 (FIITJEE Talent Reward Exam) — 13th &amp; 27th Dec 2026
             </h3>
-            <p className="text-xs text-slate-200 font-semibold mt-0.5">Evaluate potential and earn diagnostic scholarships across 4 major centers.</p>
+            <p className="text-xs text-slate-200 font-semibold mt-0.5">Official Exam Dates: 13th &amp; 27th December 2026 (Sundays) · Win Cash Scholarships &amp; up to 100% Fee Waiver.</p>
           </div>
         </div>
 

@@ -20,6 +20,12 @@ import {
   isValidAdminEmail 
 } from '../utils/centreUtils';
 
+export interface AdminLoginResult {
+  user: User;
+  centre: CentreProfile | null;
+  canSwitchCentres: boolean;
+}
+
 export interface AdminAuthContextType {
   user: User | null;
   centre: CentreProfile | null;
@@ -33,8 +39,8 @@ export interface AdminAuthContextType {
   refreshToken: number;
   switchCentre: (centreId: string) => void;
   cycleNextCentre: () => void;
-  loginWithEmail: (email: string, pass: string, targetCentreId?: string) => Promise<void>;
-  loginWithGoogle: (targetCentreId?: string) => Promise<void>;
+  loginWithEmail: (email: string, pass: string, targetCentreId?: string) => Promise<AdminLoginResult>;
+  loginWithGoogle: (targetCentreId?: string) => Promise<AdminLoginResult>;
   logout: () => Promise<void>;
   sendPasswordReset: (email: string) => Promise<void>;
 }
@@ -172,7 +178,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     switchCentre(availableCentres[nextIndex].id);
   };
 
-  const loginWithEmail = async (email: string, pass: string, targetCentreId?: string): Promise<void> => {
+  const loginWithEmail = async (email: string, pass: string, targetCentreId?: string): Promise<AdminLoginResult> => {
     setLoading(true);
     try {
       const cleanEmail = email.trim().toLowerCase();
@@ -209,6 +215,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         const targetCentre = (targetCentreId && CENTRES_CONFIG[targetCentreId]) || CENTRES_CONFIG.bhubaneswar;
         setCentre(targetCentre);
         localStorage.setItem(STORAGE_KEY, targetCentre.id);
+        return { user: cred.user, centre: targetCentre, canSwitchCentres: true };
       } else if (assignedCentre) {
         setCentre(assignedCentre);
         setIsCentreLocked(true);
@@ -223,13 +230,15 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             lastLoginAt: new Date().toISOString()
           });
         } catch {}
+        return { user: cred.user, centre: assignedCentre, canSwitchCentres: false };
       }
+      return { user: cred.user, centre: null, canSwitchCentres: false };
     } finally {
       setLoading(false);
     }
   };
 
-  const loginWithGoogle = async (targetCentreId?: string): Promise<void> => {
+  const loginWithGoogle = async (targetCentreId?: string): Promise<AdminLoginResult> => {
     setLoading(true);
     try {
       const provider = new GoogleAuthProvider();
@@ -267,6 +276,7 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         const targetCentre = (targetCentreId && CENTRES_CONFIG[targetCentreId]) || CENTRES_CONFIG.bhubaneswar;
         setCentre(targetCentre);
         localStorage.setItem(STORAGE_KEY, targetCentre.id);
+        return { user: cred.user, centre: targetCentre, canSwitchCentres: true };
       } else if (assignedCentre) {
         setCentre(assignedCentre);
         setIsCentreLocked(true);
@@ -281,7 +291,9 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             lastLoginAt: new Date().toISOString()
           });
         } catch {}
+        return { user: cred.user, centre: assignedCentre, canSwitchCentres: false };
       }
+      return { user: cred.user, centre: null, canSwitchCentres: false };
     } finally {
       setLoading(false);
     }
@@ -294,6 +306,13 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setIsCentreLocked(true);
     setCanSwitchCentres(false);
     localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem('hc_bbsr_user');
+      localStorage.removeItem('hc_token');
+      localStorage.removeItem('hc_refresh_token');
+      localStorage.removeItem('hc_role');
+      localStorage.removeItem('hc_role_preview');
+    } catch {}
   };
 
   const sendPasswordReset = async (email: string): Promise<void> => {

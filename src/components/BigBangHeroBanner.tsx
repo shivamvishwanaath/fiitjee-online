@@ -1,7 +1,7 @@
 import React from 'react';
-import { Calendar, Sparkles, ShieldCheck, MapPin, PhoneCall, ArrowRight } from 'lucide-react';
+import { Calendar, Sparkles, ShieldCheck, PhoneCall, ArrowRight, FileDown } from 'lucide-react';
 import { useBigBangCountdown } from '../hooks/useBigBangCountdown';
-import { BIG_BANG_EXAM } from '../data/examsData';
+import { FTRE_2026_EXAM, FTRE_2026_BROCHURE_URL } from '../data/examsData';
 
 interface BigBangHeroBannerProps {
   onOpenBigBangModal: () => void;
@@ -34,36 +34,39 @@ export const BigBangHeroBanner: React.FC<BigBangHeroBannerProps> = ({
             <div className="space-y-2">
               <span className="block text-xs font-bold text-slate-400 uppercase tracking-widest">34 Years of Innovation · Sincerity · Ethics</span>
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight uppercase leading-none font-display">
-                BIG BANG <br />
-                <span className="text-[#ED1C24]">EDGE TEST 2026</span>
+                FTRE 2026 <br />
+                <span className="text-[#ED1C24] text-3xl sm:text-4xl lg:text-5xl">FIITJEE TALENT REWARD EXAM</span>
               </h2>
               <p className="text-sm font-black text-amber-300 italic">
-                "Some choices are obvious."
+                "{FTRE_2026_EXAM.tagline}"
               </p>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-300 font-semibold leading-relaxed max-w-xl">
-              A 360° analysis of aptitude, potential & academic standing. Secure diagnostic benchmarking and scholarship slots for serious study streams.
+              Admission cum Scholarship Test for JEE Main, JEE Advanced, NEET, CUET, Olympiads & NTSE. Win exclusive <strong className="text-white">Cash Scholarships & up to 100% Tuition Fee Waiver</strong> for 2027 Classroom, Integrated School & Live Online Programs.
             </p>
 
             {/* Test Details Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
               <div className="bg-white/5 border border-white/10 rounded-xl p-3">
                 <span className="block text-[8px] font-bold text-slate-400 uppercase">Target Classes</span>
-                <span className="font-extrabold text-white">{BIG_BANG_EXAM.targetClassesDisplay}</span>
+                <span className="font-extrabold text-white">{FTRE_2026_EXAM.targetClassesDisplay}</span>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-3">
                 <span className="block text-[8px] font-bold text-slate-400 uppercase">Test Date Slots</span>
                 <span className="font-extrabold text-white flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5 text-[#ED1C24]" />
-                  11th & 18th Oct 2026
+                  13th &amp; 27th Dec 2026
+                </span>
+                <span className="block text-[9px] text-amber-300/90 font-semibold mt-0.5">
+                  Sundays (Slot 1 &amp; Slot 2)
                 </span>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-3">
                 <span className="block text-[8px] font-bold text-slate-400 uppercase">Exam Modes</span>
                 <span className="font-extrabold text-white flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  Offline & Online
+                  Offline & Proctored Online
                 </span>
               </div>
             </div>
@@ -73,11 +76,20 @@ export const BigBangHeroBanner: React.FC<BigBangHeroBannerProps> = ({
                 onClick={() => onOpenBigBangModal()}
                 className="w-full sm:w-auto px-8 py-3.5 bg-[#ED1C24] hover:bg-[#d6171e] text-white font-black text-xs uppercase tracking-widest rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-md shadow-red-950/20"
               >
-                <span>Register Now</span>
+                <span>Register for FTRE 2026</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+              <a
+                href={FTRE_2026_BROCHURE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-5 py-3.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5"
+              >
+                <FileDown className="w-4 h-4 text-amber-300" />
+                <span>FTRE Brochure (PDF)</span>
+              </a>
               <div className="text-[10px] font-bold text-slate-400">
-                ⏳ Early slot registration closes soon
+                ⏳ Last Date: 25th Dec 2026
               </div>
             </div>
           </div>
@@ -89,7 +101,7 @@ export const BigBangHeroBanner: React.FC<BigBangHeroBannerProps> = ({
             {!isExpired ? (
               <div className="space-y-3">
                 <h3 className="text-center text-[10px] font-black uppercase tracking-widest text-slate-400">
-                  Time Left for Slot 1 Exam
+                  Countdown to FTRE 2026 Slot 1 (13th Dec)
                 </h3>
                 <div className="grid grid-cols-4 gap-2">
                   <div className="bg-slate-950/40 border border-white/5 p-3 rounded-2xl text-center">

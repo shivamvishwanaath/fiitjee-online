@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /home
+Allow: /pricing
+Allow: /login
+Allow: /privacy
+Allow: /terms
+Allow: /refund-policy
+Disallow: /api/
+Disallow: /platform/
+Disallow: /bi/
+
+Sitemap: https://coach.thesci.co/sitemap.xml

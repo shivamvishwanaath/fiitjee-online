@@ -15,7 +15,8 @@ import {
   UserCheck
 } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
-import { ALL_CENTRES } from '../utils/centreUtils';
+import { ALL_CENTRES, getCentreByEmail } from '../utils/centreUtils';
+import { establishBhubaneswarSsoSession } from '../utils/bhubaneswarSso';
 import { FiitjeeLogo } from '../../components/FiitjeeLogo';
 
 export const AdminLogin: React.FC = () => {
@@ -50,7 +51,21 @@ export const AdminLogin: React.FC = () => {
     setResetSent(false);
 
     try {
-      await loginWithEmail(email.trim(), password, selectedTargetCentreId);
+      const result = await loginWithEmail(email.trim(), password, selectedTargetCentreId);
+      const cleanEmail = (result.user?.email || email).trim().toLowerCase();
+      const resolvedCentreId = result.centre?.id || getCentreByEmail(cleanEmail)?.id;
+
+      // Only Bhubaneswar centre admins (not superadmins or Dwarka/Ranchi/Hyderabad admins)
+      // are routed into the TheSCI Coach — FIITJEE Bhubaneswar 12-Suite OS dashboard.
+      if (!result.canSwitchCentres && resolvedCentreId === 'bhubaneswar') {
+        await establishBhubaneswarSsoSession(result.user, {
+          role: 'owner',
+          email: cleanEmail,
+          name: result.user?.displayName || 'FIITJEE Bhubaneswar Centre Admin [73]',
+        });
+        window.location.replace('/bhubaneswar/bi/executive');
+        return;
+      }
       navigate('/admin');
     } catch (err: any) {
       console.error('Admin Auth Login error [AUTH-ERR-401]:', err);
@@ -274,9 +289,23 @@ export const AdminLogin: React.FC = () => {
           </form>
 
           {/* Institutional note */}
-          <div className="border-t border-slate-100 pt-4 text-center">
+          <div className="border-t border-slate-100 pt-4 text-center space-y-1">
+            <p className="text-[10px] text-slate-500">
+              Powered by{' '}
+              <a href="https://thescicoach.in" target="_blank" rel="noopener noreferrer" className="font-bold text-[#002147] hover:underline">
+                TheSCI Coach (thescicoach.in)
+              </a>
+            </p>
             <p className="text-[10px] text-slate-400">
-              Enterprise Secure Operations Gateway. All access events are cryptographically authenticated and logged.
+              Parent Company: <strong className="text-slate-600">The SCI SolCielo Innovacion Pvt. Ltd.</strong> (
+              <a href="https://thesci.co.in" target="_blank" rel="noopener noreferrer" className="hover:underline text-[#002147]">
+                thesci.co.in
+              </a>{' '}
+              &bull;{' '}
+              <a href="https://thesci.co" target="_blank" rel="noopener noreferrer" className="hover:underline text-[#002147]">
+                thesci.co
+              </a>
+              )
             </p>
           </div>
         </div>

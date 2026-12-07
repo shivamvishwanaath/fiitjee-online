@@ -181,14 +181,16 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       )}
 
       {/* Navigation Groups */}
-      <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-4">
-        {navGroups.map((group) => (
+      <nav className={`flex-1 overflow-y-auto py-2 ${collapsed ? 'px-1.5 space-y-2' : 'px-3 space-y-4'}`}>
+        {navGroups.map((group, groupIdx) => (
           <div key={group.group} className="space-y-1">
-            {!collapsed && (
+            {!collapsed ? (
               <div className="px-2.5 text-[9.5px] font-black uppercase tracking-wider text-slate-400 mb-1">
                 {group.group}
               </div>
-            )}
+            ) : groupIdx > 0 ? (
+              <div className="mx-2 my-1.5 border-t border-slate-800/80" />
+            ) : null}
             {group.items.map((item) => {
               const Icon = item.icon;
               return (
@@ -198,16 +200,26 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                   end={item.end}
                   onClick={onCloseMobile}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    `flex transition-all rounded-xl font-bold ${
+                      collapsed
+                        ? 'flex-col items-center justify-center gap-1 px-1 py-2 text-center min-h-[54px]'
+                        : 'items-center gap-3 px-3 py-2.5 text-xs'
+                    } ${
                       isActive
                         ? 'bg-[#ED1C24] text-white shadow-md shadow-red-900/30'
                         : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
-                    } ${collapsed ? 'justify-center px-2' : ''}`
+                    }`
                   }
                   title={collapsed ? item.label : undefined}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
-                  {!collapsed && <span className="truncate">{item.label}</span>}
+                  {collapsed ? (
+                    <span className="text-[9.5px] leading-[1.15] font-semibold text-center line-clamp-2 w-full">
+                      {item.label}
+                    </span>
+                  ) : (
+                    <span className="truncate">{item.label}</span>
+                  )}
                 </NavLink>
               );
             })}
@@ -220,19 +232,25 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:bg-slate-800/80 hover:text-amber-400 transition-all ${
-              collapsed ? 'justify-center px-2' : ''
+            className={`flex rounded-xl font-bold text-slate-400 hover:bg-slate-800/80 hover:text-amber-400 transition-all ${
+              collapsed
+                ? 'flex-col items-center justify-center gap-1 px-1 py-2 text-center'
+                : 'items-center gap-3 px-3 py-2.5 text-xs'
             }`}
             title={collapsed ? 'Live Public Website' : undefined}
           >
             <ExternalLink className="w-4 h-4 shrink-0" />
-            {!collapsed && <span className="truncate">Public Website</span>}
+            {collapsed ? (
+              <span className="text-[9.5px] leading-tight font-semibold">Website</span>
+            ) : (
+              <span className="truncate">Public Website</span>
+            )}
           </a>
         </div>
       </nav>
 
       {/* Footer Profile & Sign Out */}
-      <div className="p-3 border-t border-slate-800 bg-slate-950/60">
+      <div className="p-2.5 border-t border-slate-800 bg-slate-950/60">
         {!collapsed ? (
           <div className="space-y-2">
             <div className="flex items-center gap-2 px-1">
@@ -252,14 +270,27 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
             </button>
+
+            <div className="pt-2 border-t border-slate-800/80 text-[9.5px] text-slate-400 leading-snug">
+              <div>
+                Software:{' '}
+                <a href="https://thescicoach.in" target="_blank" rel="noopener noreferrer" className="text-amber-400 font-bold hover:underline">
+                  TheSCI Coach
+                </a>
+              </div>
+              <div className="truncate text-[9px] text-slate-500">
+                The SCI SolCielo Innovacion Pvt. Ltd.
+              </div>
+            </div>
           </div>
         ) : (
           <button
             onClick={handleSignOut}
-            className="w-full p-2 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg flex items-center justify-center transition-colors cursor-pointer"
+            className="w-full py-1.5 px-1 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer"
             title="Sign Out"
           >
             <LogOut className="w-4 h-4" />
+            <span className="text-[9.5px] font-semibold leading-tight">Sign Out</span>
           </button>
         )}
       </div>
@@ -271,7 +302,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {/* Desktop Persistent Sidebar */}
       <aside
         className={`hidden lg:flex flex-col shrink-0 transition-all duration-300 ease-in-out ${
-          collapsed ? 'w-18' : 'w-64'
+          collapsed ? 'w-[88px]' : 'w-64'
         }`}
       >
         {sidebarContent}

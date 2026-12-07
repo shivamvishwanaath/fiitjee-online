@@ -361,7 +361,7 @@ export const StudentLogin: React.FC = () => {
               Student Dashboard
             </h1>
             <p className="text-xs text-slate-300 mt-1 max-w-md mx-auto">
-              Sign in to manage admission tests, register for Big Bang Edge Test 2026, and access your Official Hall Ticket.
+              Sign in to manage admission tests, register for FTRE 2026 (13th &amp; 27th December 2026), and access your Official Hall Ticket.
             </p>
 
             {/* Purpose & Privileges of Registering a Student Account */}
@@ -912,7 +912,7 @@ export const StudentLogin: React.FC = () => {
                           Important Warning: Leaving Mobile Number Empty
                         </div>
                         <p className="text-amber-900 text-[11px] leading-relaxed font-medium">
-                          If you leave your Mobile Number empty, you will <strong>not be able to receive real-time SMS or WhatsApp notifications</strong> regarding Big Bang Edge Test dates, admit card release reminders, test center allocations, or urgent exam day guidelines. We strongly encourage providing your mobile number.
+                          If you leave your Mobile Number empty, you will <strong>not be able to receive real-time SMS or WhatsApp notifications</strong> regarding FTRE 2026 test dates, admit card release reminders, test center allocations, or urgent exam day guidelines. We strongly encourage providing your mobile number.
                         </p>
                       </div>
                     </div>
@@ -1315,6 +1315,21 @@ export const StudentLogin: React.FC = () => {
       {/* Footer */}
       <footer className="py-4 text-center text-slate-400 text-[11px] space-y-1">
         <div>&copy; 2026 TRANSED LLP. All Rights Reserved. Candidate Portal Service.</div>
+        <div className="text-[10px] text-slate-400">
+          Powered by{' '}
+          <a href="https://thescicoach.in" target="_blank" rel="noopener noreferrer" className="text-amber-400 font-bold hover:underline">
+            TheSCI Coach (thescicoach.in)
+          </a>{' '}
+          • Parent Company: <strong className="text-slate-300">The SCI SolCielo Innovacion Pvt. Ltd.</strong> (
+          <a href="https://thesci.co.in" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:underline">
+            thesci.co.in
+          </a>{' '}
+          |{' '}
+          <a href="https://thesci.co" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:underline">
+            thesci.co
+          </a>
+          )
+        </div>
         <div className="flex items-center justify-center gap-3 text-slate-500">
           <a href="/terms-and-conditions" className="hover:text-slate-300">Terms</a>
           <span>•</span>

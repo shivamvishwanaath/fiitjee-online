@@ -99,8 +99,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             className="w-full text-xs py-1.5 px-2 border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#002147]"
           >
             <option value="All">All Test Dates</option>
-            <option value="11th October 2026 (Sunday)">11th October 2026</option>
-            <option value="18th October 2026 (Sunday)">18th October 2026</option>
+            <option value="13th December 2026 (Sunday)">FTRE — 13th Dec 2026 (Slot 1)</option>
+            <option value="27th December 2026 (Sunday)">FTRE — 27th Dec 2026 (Slot 2)</option>
+            <option value="11th October 2026 (Sunday)">BBET — 11th Oct 2026 (Archive)</option>
+            <option value="18th October 2026 (Sunday)">BBET — 18th Oct 2026 (Archive)</option>
           </select>
         </div>
 

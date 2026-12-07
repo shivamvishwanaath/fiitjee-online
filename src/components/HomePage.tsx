@@ -28,9 +28,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate
 }) => {
   useSEO({
-    title: "FIITJEE Prep & Admission Portal | Forum for IIT-JEE",
-    description: "Explore FIITJEE coaching programs for IIT-JEE Advanced, JEE Main, Olympiads, and NTSE. Secure scholarship opportunities and slot bookings for the Big Bang Edge Test 2026. 40,000+ IIT selections in 34 years.",
-    canonical: "https://fiitjee-online.web.app/"
+    title: "FIITJEE Prep & Admission Portal | FTRE 2026 (13th & 27th December 2026)",
+    description: "Register for FTRE 2026 (FIITJEE Talent Reward Exam) on 13th & 27th December 2026. Cash Scholarships & up to 100% Tuition Fee Waiver for Class V–XI across Offline & Proctored Online modes.",
+    canonical: "https://fiitjee.online/"
   });
 
   return (

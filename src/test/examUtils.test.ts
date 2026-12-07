@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { calculateExamFeeForClass, CentreExamConfig } from '../admin/utils/examUtils';
+import {
+  calculateExamFeeForClass,
+  CentreExamConfig,
+  FTRE_2026_DATE_SLOTS,
+  DEFAULT_FTRE_DATE_PROVISIONING,
+  buildTestDatesFromProvisioning,
+  deriveProvisioningFromDates
+} from '../admin/utils/examUtils';
 
 describe('Exam Fee Calculation Engine', () => {
   const sampleConfig: CentreExamConfig = {
@@ -53,5 +60,28 @@ describe('Exam Fee Calculation Engine', () => {
   it('falls back to default fee of 250 when config is null', () => {
     expect(calculateExamFeeForClass(null, 'Class X')).toBe(250);
     expect(calculateExamFeeForClass(null, undefined)).toBe(250);
+  });
+
+  it('provisions FTRE 2026 official dates (13th & 27th December 2026) cleanly', () => {
+    // Default: both 13th December 2026 and 27th December 2026 active
+    expect(buildTestDatesFromProvisioning(DEFAULT_FTRE_DATE_PROVISIONING)).toEqual([
+      FTRE_2026_DATE_SLOTS.SLOT_1,
+      FTRE_2026_DATE_SLOTS.SLOT_2
+    ]);
+
+    // Centre activates only 27th December 2026
+    const onlySlot2 = buildTestDatesFromProvisioning({
+      ...DEFAULT_FTRE_DATE_PROVISIONING,
+      slot1Active: false
+    });
+    expect(onlySlot2).toEqual([FTRE_2026_DATE_SLOTS.SLOT_2]);
+
+    // Round-trip derivation from testDates
+    const derived = deriveProvisioningFromDates([
+      FTRE_2026_DATE_SLOTS.SLOT_1,
+      FTRE_2026_DATE_SLOTS.SLOT_2
+    ]);
+    expect(derived.slot1Active).toBe(true);
+    expect(derived.slot2Active).toBe(true);
   });
 });

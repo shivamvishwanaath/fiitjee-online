@@ -45,6 +45,15 @@ export const StudentNavbar: React.FC<StudentNavbarProps> = ({
             <span className="bg-[#002147] text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">
               Student Portal
             </span>
+            <a
+              href="https://thescicoach.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] font-bold text-slate-500 hover:text-[#002147] transition-colors"
+              title="TheSCI Coach — A Product of The SCI SolCielo Innovacion Pvt. Ltd."
+            >
+              Powered by TheSCI Coach
+            </a>
           </div>
         </div>
 

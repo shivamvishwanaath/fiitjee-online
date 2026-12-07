@@ -11,6 +11,14 @@
     ],
     "rewrites": [
       {
+        "source": "/bhubaneswar",
+        "destination": "/bhubaneswar/index.html"
+      },
+      {
+        "source": "/bhubaneswar/**",
+        "destination": "/bhubaneswar/index.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

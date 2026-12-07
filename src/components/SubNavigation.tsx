@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 const NAV_ITEMS = [
   { title: 'Exemplary Results', subNavId: 'results-section' },
   { title: 'Our Programs', subNavId: 'programs-section' },
-  { title: 'Big Bang Edge Test', subNavId: 'big-bang-section', isHighlighted: true },
+  { title: 'FTRE 2026 (13th & 27th Dec)', subNavId: 'big-bang-section', isHighlighted: true },
   { title: 'FIITJEE Admission Test', subNavId: 'programs-section' },
   { title: 'FIITJEE for all Streams', subNavId: 'why-fiitjee' },
   { title: 'Our Methodology', subNavId: 'why-fiitjee' },

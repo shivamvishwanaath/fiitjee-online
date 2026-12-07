@@ -256,12 +256,30 @@ export function generateRollNumber(
   const tcCode = testCentreCodeOverride || centre.testCentreCode || '820';
   const centreSegment = `${centre.numericCode}${tcCode}`; // e.g. "45820"
   
-  // Date chunk: 6 digits (DDMMYY)
-  let dateChunk = '111026';
+  // Date chunk: 6 digits (DDMMYY) — dynamically parses any custom exam date string
+  let dateChunk = '271226';
   if (testDate) {
-    if (testDate.includes('18')) {
+    const lower = testDate.toLowerCase();
+    const isoMatch = lower.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/);
+    const monthMap: Record<string, string> = {
+      jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+      jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+    };
+    const textDateMatch = lower.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(20\d{2})\b/);
+
+    if (isoMatch) {
+      const yy = isoMatch[1].slice(-2);
+      const mm = isoMatch[2].padStart(2, '0');
+      const dd = isoMatch[3].padStart(2, '0');
+      dateChunk = `${dd}${mm}${yy}`;
+    } else if (textDateMatch) {
+      const dd = textDateMatch[1].padStart(2, '0');
+      const mm = monthMap[textDateMatch[2]] || '12';
+      const yy = textDateMatch[3].slice(-2);
+      dateChunk = `${dd}${mm}${yy}`;
+    } else if (/\b18(th)?\b/.test(lower)) {
       dateChunk = '181026';
-    } else if (testDate.includes('11')) {
+    } else if (/\b11(th)?\b/.test(lower)) {
       dateChunk = '111026';
     }
   }

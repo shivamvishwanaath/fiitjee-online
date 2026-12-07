@@ -49,7 +49,7 @@ const initialFormData = {
   schoolName: '',
   phone: '',
   email: '',
-  testDate: '11th October 2026 (Sunday)',
+  testDate: '13th December 2026 (Sunday)',
   testMode: 'Offline' as 'Offline' | 'Proctored Online',
   selectedCenter: 'Bhubaneswar',
   testCentreCode: '820'
@@ -72,7 +72,7 @@ function sanitizeForFirebase<T>(obj: T): T {
 export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> = ({
   isOpen,
   onClose,
-  examId = 'big-bang-edge-test',
+  examId = 'ftre-2026',
   defaultCenter: defaultCenterProp
 }) => {
   const navigate = useNavigate();
@@ -123,9 +123,10 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
           schoolName: student.schoolName || '',
           phone: student.phone || '',
           email: student.email || '',
-          testDate: '11th October 2026 (Sunday)',
+          testDate: '13th December 2026 (Sunday)',
           testMode: 'Offline',
-          selectedCenter: defaultCenter
+          selectedCenter: defaultCenter,
+          testCentreCode: '820'
         });
       } else {
         setFormData({ 
@@ -193,10 +194,10 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
 
             <div className="space-y-1.5">
               <h3 className="font-extrabold text-[#002147] text-lg uppercase tracking-tight">
-                Log In to Register for Big Bang 2026
+                Log In to Register for FTRE 2026
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed max-w-sm mx-auto">
-                Exam registrations are securely linked to your Student Dashboard so you can access your Official Hall Ticket and CBT test portal anytime.
+                FIITJEE Talent Reward Exam (FTRE 2026) registrations are securely linked to your Student Dashboard so you can access your Official Hall Ticket and CBT test portal anytime.
               </p>
             </div>
 
@@ -243,10 +244,7 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
         const selCentre = getCentreByName(formData.selectedCenter || 'Bhubaneswar');
         const centreId = selCentre.id;
         const checkExamId = examConfig?.id || BIG_BANG_EXAM.id;
-        const checkExamYear = examConfig?.year || BIG_BANG_EXAM.year;
-        const regDbPath = (checkExamId && checkExamId !== 'big-bang-edge-test')
-          ? `registrations/${checkExamId}_${checkExamYear}`
-          : BIG_BANG_EXAM.registrationDbPath;
+        const regDbPath = BIG_BANG_EXAM.registrationDbPath;
         const dbRef = ref(db, `${regDbPath}/${centreId}`);
         let existingReg: ExamRegistration | null = null;
 
@@ -255,7 +253,7 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
           const snapshot = await get(phoneQuery);
           if (snapshot.exists()) {
             const val = snapshot.val();
-            const validRecords = Object.values(val).filter((r: any) => r && r.rollNo);
+            const validRecords = Object.values(val).filter((r: any) => r && r.rollNo && (!r.examId || r.examId === checkExamId));
             if (validRecords.length > 0) {
               existingReg = validRecords[0] as ExamRegistration;
             }
@@ -266,7 +264,7 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
             const snapshot = await get(dbRef);
             if (snapshot.exists()) {
               const val = snapshot.val();
-              const validRecords = Object.values(val).filter((r: any) => r && r.phone === formData.phone && r.rollNo);
+              const validRecords = Object.values(val).filter((r: any) => r && r.phone === formData.phone && r.rollNo && (!r.examId || r.examId === checkExamId));
               if (validRecords.length > 0) {
                 existingReg = validRecords[0] as ExamRegistration;
               }
@@ -369,14 +367,20 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
 
       const cleanExamId = examConfig?.id || BIG_BANG_EXAM.id;
       const cleanExamYear = examConfig?.year || BIG_BANG_EXAM.year;
-      const cleanExamName = examConfig?.name || BIG_BANG_EXAM.name;
-      const registrationDbPath = (cleanExamId && cleanExamId !== 'big-bang-edge-test') 
-        ? `registrations/${cleanExamId}_${cleanExamYear}` 
-        : BIG_BANG_EXAM.registrationDbPath;
+      const cleanExamName = examConfig?.fullBrandedName || examConfig?.name || BIG_BANG_EXAM.fullBrandedName;
+      // Always store in the unified per-centre ledger so Admin CRM, Hall Ticket print links & Student Dashboard work for every custom exam
+      const registrationDbPath = BIG_BANG_EXAM.registrationDbPath;
+      const primaryVenue = examConfig?.venues && examConfig.venues.length > 0 ? examConfig.venues[0] : undefined;
 
       const payload: ExamRegistration = {
         examId: cleanExamId,
         examYear: cleanExamYear,
+        examName: cleanExamName,
+        examDuration: examConfig?.examDuration || '3 Hours',
+        examTiming: examConfig?.examTiming || '10:00 AM to 01:00 PM',
+        reportingTime: examConfig?.reportingTime || '09:15 AM (45 Minutes Before Examination)',
+        venueName: primaryVenue?.name,
+        venueAddress: primaryVenue?.address,
         studentName: formData.studentName.trim(),
         parentName: formData.parentName.trim(),
         currentClass: formData.currentClass,
@@ -530,9 +534,9 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
           <div className="flex items-center gap-3">
             <FiitjeeLogo variant="white" size="sm" showTagline={false} />
             <div>
-              <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">Spotlight Admissions Portal</div>
+              <div className="text-xs font-bold text-amber-300 uppercase tracking-wider">FIITJEE Talent Reward Exam Portal</div>
               <h2 className="text-lg font-extrabold font-display">
-                {step === 5 ? 'Big Bang Edge Test Official Hall Ticket' : 'Big Bang Edge Test 2026 Registration'}
+                {step === 5 ? 'FTRE 2026 Official Hall Ticket' : (examConfig?.fullBrandedName ? `${examConfig.fullBrandedName} Registration` : 'FTRE 2026 Registration')}
               </h2>
             </div>
           </div>
@@ -743,23 +747,37 @@ export const BigBangRegistrationModal: React.FC<BigBangRegistrationModalProps> =
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-2">Select Examination Date *</label>
+                <label className="block text-xs font-bold text-slate-700 mb-2">
+                  Select Examination Date * <span className="text-[10px] font-normal text-slate-500">(Active slots provisioned by FIITJEE {formData.selectedCenter})</span>
+                </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(examConfig?.testDates && examConfig.testDates.length > 0 ? examConfig.testDates : BIG_BANG_EXAM.testDates).map((date) => (
-                    <button
-                      key={date}
-                      type="button"
-                      onClick={() => setFormData({ ...formData, testDate: date })}
-                      className={`p-3.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer flex items-center gap-2.5 ${
-                        formData.testDate === date
-                          ? 'border-2 border-[#ED1C24] bg-red-50 text-[#ED1C24]'
-                          : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
-                      }`}
-                    >
-                      <Calendar className="w-4 h-4 shrink-0 text-[#ED1C24]" />
-                      <span>{date}</span>
-                    </button>
-                  ))}
+                  {(examConfig?.testDates && examConfig.testDates.length > 0 ? examConfig.testDates : BIG_BANG_EXAM.testDates).map((date) => {
+                    const isSlot1 = date.toLowerCase().includes('13th dec');
+                    const isSlot2 = date.toLowerCase().includes('27th dec');
+                    return (
+                      <button
+                        key={date}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, testDate: date })}
+                        className={`p-3.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                          formData.testDate === date
+                            ? 'border-2 border-[#ED1C24] bg-red-50 text-[#ED1C24]'
+                            : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <Calendar className="w-4 h-4 shrink-0 text-[#ED1C24]" />
+                          <span>{date}</span>
+                        </div>
+                        {isSlot1 && (
+                          <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">Slot 1</span>
+                        )}
+                        {isSlot2 && (
+                          <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 shrink-0">Slot 2</span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

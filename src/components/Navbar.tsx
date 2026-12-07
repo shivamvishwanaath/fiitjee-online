@@ -83,6 +83,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
+            <a
+              href="https://thescicoach.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1 text-slate-300 hover:text-amber-300 text-[10px] font-semibold transition-colors"
+              title="Powered by TheSCI Coach (thescicoach.in) — A Product of The SCI SolCielo Innovacion Pvt. Ltd. (thesci.co.in | thesci.co)"
+            >
+              <span>Powered by <strong className="text-amber-400">TheSCI Coach</strong></span>
+            </a>
             <Link
               to="/admin/login"
               className="flex items-center gap-1.5 text-amber-300 hover:text-white font-bold transition-colors cursor-pointer bg-white/10 hover:bg-white/15 px-3 py-0.5 rounded-full text-[10px] uppercase tracking-wider"
@@ -312,13 +321,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           )}
 
-          {/* Primary CTA: Big Bang Edge Test 2026 */}
+          {/* Primary CTA: FTRE 2026 */}
           <button
             onClick={onOpenBigBangModal}
             className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 bg-[#ED1C24] hover:bg-[#d6171e] text-white text-xs font-black uppercase tracking-wider rounded-full shadow-md hover:shadow-lg transition-all cursor-pointer"
           >
             <span className="w-2 h-2 bg-amber-300 rounded-full animate-ping" />
-            <span>Big Bang 2026</span>
+            <span>FTRE 2026</span>
           </button>
 
           {/* Search Button */}
@@ -457,7 +466,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full py-2.5 px-4 text-center font-black text-xs text-white bg-[#ED1C24] hover:bg-[#d6171e] rounded-xl shadow-md uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
             >
               <span className="w-2 h-2 bg-amber-300 rounded-full animate-ping" />
-              <span>Big Bang Edge Test 2026</span>
+              <span>FTRE 2026 (13th &amp; 27th Dec)</span>
             </button>
 
             {isAuthenticated && student ? (

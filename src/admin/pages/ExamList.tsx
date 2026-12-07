@@ -23,8 +23,11 @@ import {
   CentreExamConfig, 
   getCentreExams, 
   toggleExamRegistration, 
+  toggleCentreDateSlot,
+  deriveProvisioningFromDates,
   deleteCentreExam,
-  seedDefaultExamsIfEmpty 
+  seedDefaultExamsIfEmpty,
+  ACTIVE_FLAGSHIP_EXAM_ID
 } from '../utils/examUtils';
 
 export const ExamList: React.FC = () => {
@@ -34,6 +37,8 @@ export const ExamList: React.FC = () => {
   const [exams, setExams] = useState<CentreExamConfig[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [togglingSlotKey, setTogglingSlotKey] = useState<string | null>(null);
+  const [slotNotice, setSlotNotice] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [examToDelete, setExamToDelete] = useState<{ id: string; name: string } | null>(null);
   const [deleting, setDeleting] = useState<boolean>(false);
@@ -64,6 +69,24 @@ export const ExamList: React.FC = () => {
       console.error('Failed to toggle exam status:', err);
     } finally {
       setTogglingId(null);
+    }
+  };
+
+  const handleToggleDateSlot = async (
+    exam: CentreExamConfig,
+    slotKey: 'slot1Active' | 'slot2Active'
+  ) => {
+    const busyKey = `${exam.id}:${slotKey}`;
+    setTogglingSlotKey(busyKey);
+    setSlotNotice(null);
+    try {
+      const updated = await toggleCentreDateSlot(activeCentreId, exam, slotKey, user?.email || undefined);
+      setExams(prev => prev.map(e => e.id === exam.id ? updated : e));
+      setSlotNotice(`Updated active FTRE 2026 test date slots for FIITJEE ${centre?.name || activeCentreId} Centre.`);
+    } catch (err: any) {
+      setSlotNotice(err?.message || 'Unable to update date slot.');
+    } finally {
+      setTogglingSlotKey(null);
     }
   };
 
@@ -239,7 +262,7 @@ export const ExamList: React.FC = () => {
                       <span>Configure</span>
                     </button>
 
-                    {exam.id !== 'big-bang-edge-test' && (
+                    {exam.id !== 'big-bang-edge-test' && exam.id !== ACTIVE_FLAGSHIP_EXAM_ID && (
                       <button
                         type="button"
                         onClick={() => handleDeleteExam(exam.id, exam.name)}
@@ -251,6 +274,87 @@ export const ExamList: React.FC = () => {
                     )}
                   </div>
                 </div>
+
+                {/* FTRE 2026 Centre Date Slot Controls (13th & 27th Dec + Custom Backup Dates in Configure) */}
+                {(exam.id === ACTIVE_FLAGSHIP_EXAM_ID || exam.dateProvisioning) && (() => {
+                  const prov = deriveProvisioningFromDates(exam.testDates || [], exam.dateProvisioning);
+                  const slots: {
+                    key: 'slot1Active' | 'slot2Active';
+                    badge: string;
+                    date: string;
+                    active: boolean;
+                    hint: string;
+                  }[] = [
+                    {
+                      key: 'slot1Active',
+                      badge: 'FTRE Slot 1',
+                      date: prov.slot1Date,
+                      active: prov.slot1Active,
+                      hint: 'Official national FTRE 2026 test date'
+                    },
+                    {
+                      key: 'slot2Active',
+                      badge: 'FTRE Slot 2',
+                      date: prov.slot2Date,
+                      active: prov.slot2Active,
+                      hint: 'Official national FTRE 2026 test date'
+                    }
+                  ];
+                  return (
+                    <div className="px-6 py-4 bg-amber-50/70 border-b border-amber-200/80 space-y-2.5">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <span className="text-[10px] font-black uppercase tracking-wider text-[#002147] flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-[#ED1C24]" />
+                            <span>FTRE 2026 Official Test Dates — FIITJEE {centre?.name}</span>
+                          </span>
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            13th &amp; 27th December 2026 are active official dates. Additional backup dates can be added or managed directly in Configure when engaging with students.
+                          </p>
+                        </div>
+                        {slotNotice && (
+                          <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                            {slotNotice}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {slots.map((slot) => {
+                          const isBusy = togglingSlotKey === `${exam.id}:${slot.key}`;
+                          return (
+                            <button
+                              key={slot.key}
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => handleToggleDateSlot(exam, slot.key)}
+                              className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                                slot.active
+                                  ? 'bg-white border-2 border-emerald-500 shadow-xs'
+                                  : 'bg-white/60 border-slate-200 opacity-80 hover:opacity-100 hover:border-slate-300'
+                              }`}
+                            >
+                              <div>
+                                <div className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                                  {slot.badge}
+                                </div>
+                                <div className="text-xs font-black text-[#002147] mt-0.5">{slot.date}</div>
+                                <div className="text-[10px] text-slate-500 mt-0.5">{slot.hint}</div>
+                              </div>
+                              <span className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase shrink-0 ${
+                                slot.active
+                                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                                  : 'bg-slate-100 text-slate-500 border border-slate-200'
+                              }`}>
+                                {isBusy ? '...' : slot.active ? 'Active' : 'Inactive'}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* Details Grid */}
                 <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -271,6 +375,21 @@ export const ExamList: React.FC = () => {
                         ) : (
                           <span className="text-xs text-slate-400 italic">No dates set</span>
                         )}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                        Exam Timing & Reporting
+                      </span>
+                      <div className="text-xs font-semibold text-slate-700 space-y-0.5">
+                        <div className="flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5 text-[#002147] shrink-0" />
+                          <span>{exam.examTiming || '10:00 AM to 01:00 PM'} ({exam.examDuration || '3 Hours'})</span>
+                        </div>
+                        <div className="text-[10px] text-slate-500 pl-5">
+                          Reporting: {exam.reportingTime || '09:15 AM (45 Minutes Before Examination)'}
+                        </div>
                       </div>
                     </div>
 

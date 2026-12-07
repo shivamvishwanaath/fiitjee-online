@@ -130,5 +130,19 @@ describe('Admin Centre and Email Authorization Logic', () => {
     expect(getExamCodeForClass('Class IX')).toBe('1052');
     expect(getExamCodeForClass('Class X')).toBe('1152');
     expect(getExamCodeForClass('Class XI')).toBe('1252');
+
+    // FTRE 2026 official date roll number encoding (13th & 27th December 2026)
+    const rollSlot1 = generateRollNumber(bbsrCentre, '13th December 2026 (Sunday)', 1, undefined, '10th. Going to 11th.');
+    expect(rollSlot1).toBe('1152 73733 131226 0001');
+
+    const rollSlot2 = generateRollNumber(bbsrCentre, '27th December 2026 (Sunday)', 2, undefined, '08th. Going to 09th.');
+    expect(rollSlot2).toBe('9052 73733 271226 0002');
+
+    // Arbitrary custom exam dates created by any centre/organization
+    const rollCustomText = generateRollNumber(bbsrCentre, '15th March 2027 (Sunday)', 7, undefined, '09th. Going to 10th.');
+    expect(rollCustomText).toBe('1052 73733 150327 0007');
+
+    const rollCustomIso = generateRollNumber(bbsrCentre, '2027-02-14', 12, undefined, '10th. Going to 11th.');
+    expect(rollCustomIso).toBe('1152 73733 140227 0012');
   });
 });

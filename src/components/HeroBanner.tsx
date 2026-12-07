@@ -145,19 +145,19 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
             </ul>
 
             <div className="space-y-3">
-              {/* Pulsing Big Bang alert chip */}
+              {/* Pulsing FTRE 2026 alert chip */}
               <div className="inline-flex items-center gap-1.5 text-[10px] font-black text-amber-300 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 bg-[#ED1C24] rounded-full animate-ping" />
-                <span>Big Bang Edge Test 2026 — Registration Slots Live!</span>
+                <span>FTRE 2026 — 13th &amp; 27th December 2026 (Registrations Live!)</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
-                {/* Primary: Big Bang registration */}
+                {/* Primary: FTRE 2026 registration */}
                 <button 
                   onClick={onOpenBigBangModal}
                   className="px-7 py-3.5 bg-[#ED1C24] hover:bg-[#d6171e] text-white font-extrabold text-xs rounded-full transition-all shadow-md flex items-center gap-2 uppercase tracking-widest cursor-pointer"
                 >
-                  <span>Register for Big Bang Test</span>
+                  <span>Register for FTRE 2026</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

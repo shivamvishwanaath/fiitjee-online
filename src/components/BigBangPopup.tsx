@@ -89,25 +89,25 @@ export const BigBangPopup: React.FC<BigBangPopupProps> = ({
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1 bg-[#ED1C24] text-white text-[9px] font-black uppercase px-2.5 py-0.5 rounded tracking-wider shadow-sm">
               <Sparkles className="w-3 h-3 text-amber-300 animate-spin" />
-              <span>Special Announcement</span>
+              <span>National Scholarship Announcement</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight font-display mt-2 leading-none">
-              Big Bang Edge Test 2026
+              FTRE 2026 — FIITJEE Talent Reward Exam
             </h2>
             <p className="text-xs font-black text-amber-300 italic tracking-wide">
-              "Some choices are obvious."
+              "The Only, The Most Accurate & The Most Comprehensive Diagnostic Tool!"
             </p>
           </div>
 
           <p className="text-xs sm:text-sm font-semibold text-slate-300 leading-relaxed max-w-sm">
-            A comprehensive 360° analysis of aptitude, potential & academic standing for Students of Class V, VI, VII, VIII, IX, X & XI.
+            Win Cash Scholarships & up to 100% Tuition Fee Waiver for Students presently in Class V, VI, VII, VIII, IX, X & XI (JEE Main/Adv, NEET, CUET & Olympiads).
           </p>
 
           {/* Test Specs Row */}
           <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] font-black uppercase">
             <span className="flex items-center gap-1 bg-white/5 border border-white/15 px-2.5 py-1 rounded-sm text-slate-200">
               <Calendar className="w-3.5 h-3.5 text-[#ED1C24]" />
-              <span>11th & 18th Oct 2026</span>
+              <span>13th &amp; 27th Dec 2026 (Sundays)</span>
             </span>
             <span className="bg-[#ED1C24] text-white px-2.5 py-1 rounded-sm">
               Offline & Proctored Online
@@ -117,7 +117,7 @@ export const BigBangPopup: React.FC<BigBangPopupProps> = ({
           {/* Live Countdown Display */}
           {!isExpired && (
             <div className="space-y-1.5 w-full bg-white/5 border border-white/10 rounded-2xl py-3 px-4">
-              <span className="text-[9px] font-black uppercase tracking-wider text-slate-400">Countdown to Registration Slot 1</span>
+              <span className="text-[9px] font-black uppercase tracking-wider text-slate-400">Countdown to FTRE 2026 Slot 1 (13th Dec 2026)</span>
               <div className="flex justify-center gap-3 text-center">
                 <div>
                   <div className="text-2xl font-black text-white font-mono leading-none">{String(days).padStart(2, '0')}</div>

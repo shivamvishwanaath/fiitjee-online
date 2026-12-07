@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const TARGET_DATE = new Date('2026-10-11T09:00:00+05:30'); // 11th Oct 2026, 9 AM IST
+const TARGET_DATE = new Date('2026-12-13T09:00:00+05:30'); // FTRE 2026 Slot 1: 13th Dec 2026, 9 AM IST
 
 export function useBigBangCountdown() {
   const [timeLeft, setTimeLeft] = useState({
@@ -47,3 +47,5 @@ export function useBigBangCountdown() {
 
   return timeLeft;
 }
+
+export const useFtreCountdown = useBigBangCountdown;

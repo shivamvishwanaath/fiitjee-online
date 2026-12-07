@@ -31,7 +31,7 @@ export const AddRegistration: React.FC = () => {
   const { addRegistration, registrations } = useRegistrations(centre?.name, user?.email || undefined);
 
   const [centreExams, setCentreExams] = useState<CentreExamConfig[]>([]);
-  const [selectedExamId, setSelectedExamId] = useState<string>('big-bang-edge-test');
+  const [selectedExamId, setSelectedExamId] = useState<string>('ftre-2026');
 
   const [formData, setFormData] = useState({
     studentName: '',
@@ -44,9 +44,9 @@ export const AddRegistration: React.FC = () => {
     selectedCenter: centre?.name || 'Bhubaneswar',
     testCentreCode: '820',
     testMode: 'Offline' as 'Offline' | 'Proctored Online',
-    testDate: '11th October 2026 (Sunday)',
+    testDate: '13th December 2026 (Sunday)',
     status: 'Confirmed' as ExamRegistration['status'],
-    paymentAmount: 250,
+    paymentAmount: 300,
     paymentMode: 'Cash (Counter)',
     paymentStatus: 'paid' as 'paid' | 'pending' | 'free',
     paymentRef: ''
@@ -182,9 +182,16 @@ export const AddRegistration: React.FC = () => {
         }
       }
 
+      const primaryVenue = selectedExam?.venues && selectedExam.venues.length > 0 ? selectedExam.venues[0] : undefined;
       const newRecord: ExamRegistration = {
-        examId: selectedExam?.id || 'big_bang_2026',
+        examId: selectedExam?.id || 'ftre-2026',
         examYear: selectedExam?.year || '2026',
+        examName: selectedExam?.fullBrandedName || selectedExam?.name || 'FIITJEE Talent Reward Exam (FTRE 2026)',
+        examDuration: selectedExam?.examDuration || '3 Hours',
+        examTiming: selectedExam?.examTiming || '10:00 AM to 01:00 PM',
+        reportingTime: selectedExam?.reportingTime || '09:15 AM (45 Minutes Before Examination)',
+        venueName: primaryVenue?.name,
+        venueAddress: primaryVenue?.address,
         studentName: formData.studentName.trim(),
         parentName: formData.parentName.trim(),
         currentClass: formData.currentClass,
@@ -238,7 +245,7 @@ export const AddRegistration: React.FC = () => {
               Walk-in Student Registration
             </h1>
             <p className="text-xs text-slate-500">
-              Direct counter enrollment for Big Bang Edge Test 2026 · Auto-generates Hall Ticket & Tax Invoice
+              Direct counter enrollment for FTRE 2026 (FIITJEE Talent Reward Exam) · Auto-generates Hall Ticket & Tax Invoice
             </p>
           </div>
         </div>
@@ -460,7 +467,7 @@ export const AddRegistration: React.FC = () => {
                 onChange={(e) => handleInputChange('testDate', e.target.value)}
                 className="w-full p-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-[#002147] bg-white font-bold text-[#002147]"
               >
-                {(selectedExam?.testDates && selectedExam.testDates.length > 0 ? selectedExam.testDates : ['11th October 2026 (Sunday)', '18th October 2026 (Sunday)']).map((date) => (
+                {(selectedExam?.testDates && selectedExam.testDates.length > 0 ? selectedExam.testDates : ['13th December 2026 (Sunday)', '27th December 2026 (Sunday)']).map((date) => (
                   <option key={date} value={date}>{date}</option>
                 ))}
               </select>

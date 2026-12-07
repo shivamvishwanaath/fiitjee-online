@@ -45,11 +45,11 @@ export const FtreRegistrationModal: React.FC<FtreRegistrationModalProps> = ({
     schoolName: '',
     phone: '',
     email: '',
-    city: 'New Delhi',
-    testDate: '14th September 2026',
+    city: 'Bhubaneswar',
+    testDate: '13th December 2026 (Sunday)',
     testMode: 'Offline CBT Center',
-    centerName: 'FIITJEE South Delhi (Kalu Sarai)',
-    couponCode: 'FIITJEE2026'
+    centerName: 'FIITJEE Bhubaneswar Centre',
+    couponCode: 'FTRE2026'
   });
 
   useEffect(() => {
@@ -258,8 +258,8 @@ export const FtreRegistrationModal: React.FC<FtreRegistrationModalProps> = ({
             <form onSubmit={handleNextStep} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Select FTRE Exam Date *</label>
-                <div className="grid grid-cols-2 gap-3">
-                  {['14th September 2026 (Slot 1)', '28th September 2026 (Slot 2)'].map((date) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {(examConfig?.testDates && examConfig.testDates.length > 0 ? examConfig.testDates : ['13th December 2026 (Sunday)', '27th December 2026 (Sunday)']).map((date) => (
                     <button
                       key={date}
                       type="button"

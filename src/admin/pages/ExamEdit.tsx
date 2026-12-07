@@ -19,7 +19,12 @@ import {
   CentreExamConfig, 
   getCentreExamById, 
   saveCentreExam,
-  DEFAULT_EXAM_CLASSES 
+  DEFAULT_EXAM_CLASSES,
+  ACTIVE_FLAGSHIP_EXAM_ID,
+  FTRE_2026_DATE_SLOTS,
+  DEFAULT_FTRE_DATE_PROVISIONING,
+  deriveProvisioningFromDates,
+  buildTestDatesFromProvisioning
 } from '../utils/examUtils';
 import { CENTRES_CONFIG } from '../utils/centreUtils';
 
@@ -39,19 +44,20 @@ export const ExamEdit: React.FC<ExamEditProps> = ({ isNew = false }) => {
 
   // Form state
   const [form, setForm] = useState<CentreExamConfig>({
-    id: isNew ? '' : examId || 'big-bang-edge-test',
+    id: isNew ? '' : examId || ACTIVE_FLAGSHIP_EXAM_ID,
     centreId: activeCentreId,
-    name: 'Big Bang Edge Test 2026',
-    fullBrandedName: 'FIITJEE Big Bang Edge Test 2026',
-    tagline: 'Some choices are obvious.',
-    description: 'A comprehensive 360° diagnostic examination evaluating aptitude and academic potential.',
+    name: 'FTRE 2026 (FIITJEE Talent Reward Exam)',
+    fullBrandedName: 'FIITJEE Talent Reward Exam (FTRE 2026)',
+    tagline: 'The Only, The Most Accurate & The Most Comprehensive Diagnostic Tool!',
+    description: 'National diagnostic & admission cum scholarship exam for Class V–XI aiming for JEE Main, JEE Advanced, NEET, CUET, Olympiads & NTSE.',
     year: '2026',
     registrationOpen: true,
     targetClasses: [...DEFAULT_EXAM_CLASSES],
-    testDates: [
-      '11th October 2026 (Sunday)',
-      '18th October 2026 (Sunday)'
-    ],
+    testDates: [FTRE_2026_DATE_SLOTS.SLOT_1, FTRE_2026_DATE_SLOTS.SLOT_2],
+    dateProvisioning: { ...DEFAULT_FTRE_DATE_PROVISIONING },
+    examDuration: '3 Hours',
+    examTiming: '10:00 AM to 01:00 PM',
+    reportingTime: '09:15 AM (45 Minutes Before Examination)',
     modes: ['Offline', 'Proctored Online'],
     venues: [
       {
@@ -64,13 +70,13 @@ export const ExamEdit: React.FC<ExamEditProps> = ({ isNew = false }) => {
       'Class V': 200,
       'Class VI': 200,
       'Class VII': 200,
-      'Class VIII': 200,
-      'Class IX': 250,
-      'Class X': 250,
-      'Class XI': 250,
-      'Class XII Passout': 250
+      'Class VIII': 300,
+      'Class IX': 300,
+      'Class X': 300,
+      'Class XI': 300,
+      'Class XII Passout': 300
     },
-    defaultFee: 250,
+    defaultFee: 300,
     paymentModes: ['Online (Cashfree / UPI / Cards)', 'Centre Cash Desk / Offline DD'],
   });
 
@@ -83,9 +89,12 @@ export const ExamEdit: React.FC<ExamEditProps> = ({ isNew = false }) => {
     const loadExam = async () => {
       setLoading(true);
       try {
-        const data = await getCentreExamById(activeCentreId, examId || 'big-bang-edge-test');
+        const data = await getCentreExamById(activeCentreId, examId || ACTIVE_FLAGSHIP_EXAM_ID);
         if (data) {
-          setForm(data);
+          setForm({
+            ...data,
+            dateProvisioning: data.dateProvisioning || deriveProvisioningFromDates(data.testDates || [])
+          });
         }
       } catch (err: any) {
         setError(err.message || 'Failed to load exam particulars');
@@ -97,20 +106,42 @@ export const ExamEdit: React.FC<ExamEditProps> = ({ isNew = false }) => {
     loadExam();
   }, [activeCentreId, examId, isNew]);
 
+  const handleToggleProvisionedSlot = (slotKey: 'slot1Active' | 'slot2Active') => {
+    const currentProv = deriveProvisioningFromDates(form.testDates || [], form.dateProvisioning);
+    const nextProv = {
+      ...currentProv,
+      [slotKey]: !currentProv[slotKey]
+    };
+    if (!nextProv.slot1Active && !nextProv.slot2Active) {
+      alert('At least one FTRE 2026 test date must remain active for this centre.');
+      return;
+    }
+    const nextTestDates = buildTestDatesFromProvisioning(nextProv, form.testDates || []);
+    setForm({
+      ...form,
+      dateProvisioning: nextProv,
+      testDates: nextTestDates
+    });
+  };
+
   const handleAddDate = () => {
     if (!newDateInput.trim()) return;
     if (form.testDates.includes(newDateInput.trim())) return;
+    const nextDates = [...form.testDates, newDateInput.trim()];
     setForm({
       ...form,
-      testDates: [...form.testDates, newDateInput.trim()]
+      testDates: nextDates,
+      dateProvisioning: deriveProvisioningFromDates(nextDates, form.dateProvisioning)
     });
     setNewDateInput('');
   };
 
   const handleRemoveDate = (index: number) => {
+    const nextDates = form.testDates.filter((_, i) => i !== index);
     setForm({
       ...form,
-      testDates: form.testDates.filter((_, i) => i !== index)
+      testDates: nextDates,
+      dateProvisioning: deriveProvisioningFromDates(nextDates, form.dateProvisioning)
     });
   };
 
@@ -370,6 +401,72 @@ export const ExamEdit: React.FC<ExamEditProps> = ({ isNew = false }) => {
             <span>Test Modes & Examination Dates</span>
           </h3>
 
+          {/* FTRE 2026 Official Dates Quick Toggle + Custom Backup Date Manager */}
+          {(() => {
+            const prov = deriveProvisioningFromDates(form.testDates || [], form.dateProvisioning);
+            const slots: {
+              key: 'slot1Active' | 'slot2Active';
+              title: string;
+              date: string;
+              active: boolean;
+              subtitle: string;
+            }[] = [
+              {
+                key: 'slot1Active',
+                title: 'FTRE Slot 1',
+                date: prov.slot1Date,
+                active: prov.slot1Active,
+                subtitle: 'Official FTRE 2026 date (active by default)'
+              },
+              {
+                key: 'slot2Active',
+                title: 'FTRE Slot 2',
+                date: prov.slot2Date,
+                active: prov.slot2Active,
+                subtitle: 'Official FTRE 2026 date (active by default)'
+              }
+            ];
+            return (
+              <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                <div>
+                  <div className="text-xs font-black text-[#002147] uppercase tracking-wider">
+                    FTRE 2026 Official Dates — FIITJEE {centre?.name}
+                  </div>
+                  <p className="text-[11px] text-slate-600 mt-0.5">
+                    13th &amp; 27th December 2026 are the official FTRE 2026 test dates. Use the Designated Test Dates manager below to add any centre-specific backup dates when engaging directly with students.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {slots.map((slot) => (
+                    <button
+                      key={slot.key}
+                      type="button"
+                      onClick={() => handleToggleProvisionedSlot(slot.key)}
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
+                        slot.active
+                          ? 'bg-white border-2 border-emerald-500 shadow-xs'
+                          : 'bg-white/60 border-slate-200 hover:border-slate-300'
+                      }`}
+                    >
+                      <div>
+                        <div className="text-[10px] font-black uppercase tracking-wider text-slate-500">{slot.title}</div>
+                        <div className="text-xs font-black text-[#002147] mt-0.5">{slot.date}</div>
+                        <div className="text-[10px] text-slate-500 mt-0.5">{slot.subtitle}</div>
+                      </div>
+                      <span className={`px-2 py-0.5 rounded-lg text-[10px] font-black uppercase shrink-0 ${
+                        slot.active
+                          ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                          : 'bg-slate-100 text-slate-500 border border-slate-200'
+                      }`}>
+                        {slot.active ? 'Active' : 'Off'}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             {/* Modes Checkboxes */}
             <div>
@@ -442,6 +539,46 @@ export const ExamEdit: React.FC<ExamEditProps> = ({ isNew = false }) => {
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* Exam Timing, Duration & Reporting Time (Printed Automatically on Official Hall Ticket) */}
+          <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Test Duration
+              </label>
+              <input
+                type="text"
+                value={form.examDuration || ''}
+                onChange={(e) => setForm({ ...form, examDuration: e.target.value })}
+                placeholder="e.g. 3 Hours"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-[#002147]"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Exam Timing (Start – End)
+              </label>
+              <input
+                type="text"
+                value={form.examTiming || ''}
+                onChange={(e) => setForm({ ...form, examTiming: e.target.value })}
+                placeholder="e.g. 10:00 AM to 01:00 PM"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-[#002147]"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                Reporting Time (Hall Ticket)
+              </label>
+              <input
+                type="text"
+                value={form.reportingTime || ''}
+                onChange={(e) => setForm({ ...form, reportingTime: e.target.value })}
+                placeholder="e.g. 09:15 AM (45 Mins Before Exam)"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold outline-none focus:ring-2 focus:ring-[#002147]"
+              />
             </div>
           </div>
         </div>

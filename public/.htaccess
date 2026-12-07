@@ -1,0 +1,180 @@
+# ==============================================================================
+# FIITJEE Portal - Apache / LiteSpeed Production Configuration (.htaccess)
+# Optimized for Serverbyt Cloud & Shared Hosting (cPanel / DirectAdmin / Plesk)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Single Page Application (SPA) Routing
+# Ensures React Router handles all sub-paths (e.g., /admin, /student/dashboard, etc.)
+# ------------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Redirect HTTP to HTTPS (uncomment if Serverbyt SSL is installed)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Strictly block direct web access to private recorded lectures & video secret config
+  RewriteRule ^private_videos(/.*)?$ - [F,L]
+  RewriteRule ^api/video_config\.php$ - [F,L]
+
+  # Allow Serverbyt Private Video Vault PHP endpoints to execute directly
+  # Clean .mp4/.webm stream alias so StackCDN preserves HTTP Range headers for 206 seeking
+  RewriteRule ^api/video-stream/lecture\.(mp4|webm)$ api/video_stream.php [QSA,L]
+  RewriteCond %{HTTP:Range} .
+  RewriteRule ^api/video_stream\.php$ - [E=HTTP_RANGE:%{HTTP:Range},L]
+  RewriteRule ^api/(video_upload|video_stream)\.php$ - [L]
+
+  # ----------------------------------------------------------------------------
+  # A. Dedicated Serverbyt Backend & Guarded MCP Subdomains:
+  #    https://api.fiitjee.online & https://backend.fiitjee.online
+  #    Plus /api/*, /healthz, /readyz on any *.fiitjee.online host
+  # ----------------------------------------------------------------------------
+  RewriteCond %{HTTP_HOST} ^(api|backend)\.fiitjee\.online$ [NC]
+  RewriteCond %{REQUEST_URI} !^/api/(index|video_upload|video_stream)\.php$
+  RewriteRule ^ api/index.php [QSA,L]
+
+  RewriteCond %{REQUEST_URI} !^/api/(video_upload|video_stream)\.php$
+  RewriteRule ^(api(/.*)?|healthz|readyz)$ api/index.php [QSA,L]
+
+  # If the requested resource exists as a physical file, serve it directly
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # ----------------------------------------------------------------------------
+  # B. Dedicated FIITJEE Bhubaneswar [73] 12-Suite Campus OS Subdomains:
+  #    https://bhubaneswar.fiitjee.online, https://bbsr.fiitjee.online, https://coach.fiitjee.online
+  # ----------------------------------------------------------------------------
+  RewriteCond %{HTTP_HOST} ^(bhubaneswar|bbsr|coach)\.fiitjee\.online$ [NC]
+  RewriteCond %{DOCUMENT_ROOT}/bhubaneswar%{REQUEST_URI} -f
+  RewriteRule ^(.+)$ bhubaneswar/$1 [L]
+
+  RewriteCond %{HTTP_HOST} ^(bhubaneswar|bbsr|coach)\.fiitjee\.online$ [NC]
+  RewriteRule ^ bhubaneswar/index.html [L]
+
+  # ----------------------------------------------------------------------------
+  # C. Sub-path Routing on Main Domain (https://fiitjee.online/bhubaneswar/*)
+  # ----------------------------------------------------------------------------
+  RewriteRule ^bhubaneswar(/.*)?$ bhubaneswar/index.html [L]
+
+  # If the requested resource exists as a directory, serve it directly
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Otherwise, route all requests to index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 2. Proper MIME Types
+# ------------------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType application/javascript    js mjs
+  AddType text/css                  css
+  AddType image/svg+xml             svg svgz
+  AddType image/webp                webp
+  AddType image/png                 png
+  AddType image/jpeg                jpg jpeg
+  AddType application/json          json
+  AddType application/manifest+json webmanifest
+  AddType font/woff2                woff2
+  AddType font/woff                 woff
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 3. Gzip / Brotli / Deflate Compression for Blazing Speed
+# ------------------------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html
+  AddOutputFilterByType DEFLATE text/plain
+  AddOutputFilterByType DEFLATE text/xml
+  AddOutputFilterByType DEFLATE text/css
+  AddOutputFilterByType DEFLATE text/javascript
+  AddOutputFilterByType DEFLATE application/javascript
+  AddOutputFilterByType DEFLATE application/x-javascript
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE application/xml
+  AddOutputFilterByType DEFLATE application/xhtml+xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/woff
+  AddOutputFilterByType DEFLATE font/woff2
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 4. Browser Caching Rules
+# Fingerprinted assets (assets/*) are cached long-term; index.html is revalidated
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 month"
+
+  # HTML & JSON: Mild caching (5 minutes browser cache)
+  ExpiresByType text/html "access plus 300 seconds"
+  ExpiresByType application/json "access plus 300 seconds"
+
+  # Static JS & CSS bundles (contain content hashes)
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+
+  # Images & Fonts
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 5. Production Security Headers
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # Prevent MIME type sniffing
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Prevent clickjacking (same origin allowed for modals / preview)
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # Cross-site scripting filter
+  Header always set X-XSS-Protection "1; mode=block"
+
+  # Referrer Policy
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # ------------------------------------------------------------------------------
+  # Mild caching for HTML: 5 mins browser, 10 mins CDN edge, background revalidate
+  # Prevents bandwidth exhaustion while keeping releases fresh within minutes
+  # ------------------------------------------------------------------------------
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=300, s-maxage=600, stale-while-revalidate=86400"
+  </FilesMatch>
+
+  # Images: 7 days browser, 30 days CDN edge
+  <FilesMatch "\.(webp|png|jpg|jpeg|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400"
+  </FilesMatch>
+
+  # Hashed bundles & fonts: 1 year immutable
+  <FilesMatch "\.(js|css|woff|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Private Video Vault PHP endpoints: never allow CDN/Apache ExpiresDefault to override no-store or strip Range
+  <FilesMatch "^video_(upload|stream)\.php$">
+    <IfModule mod_expires.c>
+      ExpiresActive Off
+    </IfModule>
+    Header unset Expires
+    Header set Cache-Control "private, no-store, no-cache, must-revalidate, max-age=0"
+    Header set Surrogate-Control "no-store"
+  </FilesMatch>
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 6. Disable Directory Browsing
+# ------------------------------------------------------------------------------
+Options -Indexes

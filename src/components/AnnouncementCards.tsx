@@ -18,9 +18,9 @@ export const AnnouncementCards: React.FC<AnnouncementCardsProps> = ({
             <h3 className="text-lg font-black uppercase tracking-tight">Results Declared for FIITJEE Admission Tests</h3>
           </div>
           <ul className="text-slate-600 text-xs font-semibold space-y-2 list-disc pl-5">
+            <li>Big Bang Edge Test (11th & 18th October 2026) — Concluded · Results & Scholarship Counselling Active</li>
             <li>Big Bang Edge Test (9th & 16th November 2025) for Students of Class V, VI, VII, VIII, IX, X & XI</li>
-            <li>Arindam Test (4th & 5th October 2025) for Students of Class V, VI, VII, VIII, IX, X & XI</li>
-            <li>Arindam Test (11th & 12th October 2025) for Students of Class V, VI, VII, VIII, IX, X & XI</li>
+            <li>Arindam Test (October 2025) for Students of Class V, VI, VII, VIII, IX, X & XI</li>
           </ul>
         </div>
         <div className="pt-4">
@@ -36,32 +36,32 @@ export const AnnouncementCards: React.FC<AnnouncementCardsProps> = ({
         </div>
       </div>
 
-      {/* Card 2: Big Bang Edge Test Spotlight Card (NAVY BLUE POSTER THEME) */}
+      {/* Card 2: FTRE 2026 Spotlight Card (NAVY BLUE POSTER THEME) */}
       <div className="bg-[#002147] text-white border-2 border-[#ED1C24] rounded-2xl p-6 shadow-md flex flex-col justify-between hover:shadow-lg transition-all relative overflow-hidden">
         <div className="absolute top-0 right-0 bg-[#ED1C24] text-white text-[8px] font-black px-2.5 py-0.5 uppercase tracking-widest rounded-bl-lg animate-pulse">
-          SPOTLIGHT EXAM
+          FLAGSHIP EXAM
         </div>
         
         <div className="space-y-4">
           <div className="space-y-1">
             <h3 className="text-xl font-black text-white tracking-tight uppercase">
-              Big Bang Edge Test
+              FTRE 2026 (Talent Reward Exam)
             </h3>
             <p className="text-[10px] font-black text-amber-300 italic">
-              "Some choices are obvious."
+              "The Only, The Most Accurate & The Most Comprehensive Diagnostic Tool!"
             </p>
           </div>
 
           <p className="text-[11px] text-slate-300 font-semibold leading-relaxed">
-            A 360° analysis of aptitude, potential & academic standing for students presently in Class V, VI, VII, VIII, IX, X & XI.
+            National Admission cum Scholarship Test for Class V, VI, VII, VIII, IX, X & XI. Win Cash Scholarships & up to 100% Tuition Fee Waiver.
           </p>
 
           <div className="flex flex-wrap gap-1.5 pt-1">
             <span className="inline-flex items-center gap-1 text-[9px] font-black bg-red-600 text-white px-2 py-0.5 rounded-sm">
-              <Calendar className="w-3 h-3" /> 11th & 18th Oct 2026
+              <Calendar className="w-3 h-3" /> 13th &amp; 27th Dec 2026 (Sundays)
             </span>
-            <span className="text-[9px] font-black bg-white/10 text-amber-300 px-2 py-0.5 rounded-sm">
-              Offline & Proctored Online
+            <span className="text-[9px] font-black bg-white/10 text-emerald-300 px-2 py-0.5 rounded-sm">
+              Offline &amp; Proctored Online
             </span>
           </div>
 

@@ -35,17 +35,17 @@ export const Footer: React.FC<FooterProps> = ({
             <div>
               <div className="text-xs font-bold text-white/90 uppercase tracking-wider">National Academic & Admissions Testing Portal</div>
               <div className="text-base sm:text-xl font-black font-display tracking-tight text-white flex items-center gap-2">
-                <span>Big Bang Edge Test 2026 • National Scholastic Assessment</span>
+                <span>FTRE 2026 • FIITJEE Talent Reward Exam (13th &amp; 27th December 2026)</span>
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             <button
-              onClick={onOpenFtreModal}
+              onClick={() => onOpenBigBangModal()}
               className="px-5 py-2.5 bg-white hover:bg-slate-100 text-[#ED1C24] font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer"
             >
-              Apply for FTRE 2026-27
+              Register for FTRE 2026
             </button>
             <button
               onClick={onOpenEnquiryModal}
@@ -136,20 +136,20 @@ export const Footer: React.FC<FooterProps> = ({
             </h4>
             <ul className="space-y-2">
               <li>
-                <button onClick={() => onOpenBigBangModal()} className="text-red-400 font-bold hover:underline text-left flex items-center gap-1">
+                <button onClick={() => onOpenBigBangModal()} className="text-red-400 font-bold hover:underline text-left flex items-center gap-1 cursor-pointer">
                   <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-ping shrink-0" />
-                  Big Bang Edge Test 2026 (Register Now)
+                  FTRE 2026 — 13th &amp; 27th Dec (Register Now)
                 </button>
               </li>
               <li>
-                <button onClick={onOpenFtreModal} className="text-amber-400 font-bold hover:underline text-left">
-                  FTRE 2026-27 (Register Now)
+                <button onClick={() => onNavigate('/ftre-2026')} className="text-amber-400 font-bold hover:underline text-left cursor-pointer">
+                  FTRE 2026 Schedule, Syllabus & Fees
                 </button>
               </li>
               <li>
-                <button onClick={onOpenFtreModal} className="hover:text-white transition-colors text-left">
-                  Admission Test Registration
-                </button>
+                <a href="/brochures/FTRE-2026-Exam-Brochure.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors text-left">
+                  Download FTRE 2026 Brochure (PDF)
+                </a>
               </li>
               <li>
                 <button onClick={() => onNavigate('results-section')} className="hover:text-white transition-colors text-left">
@@ -222,7 +222,19 @@ export const Footer: React.FC<FooterProps> = ({
               © 2026 <strong className="text-slate-200">TRANSED LLP</strong>. All Rights Reserved. Operated for FIITJEE admission and examination portals.
             </div>
             <div className="text-slate-500 text-[10px]">
-              Merchant / Registered Legal Entity: <span className="text-slate-400 font-semibold">TRANSED LLP</span> • Secured 256-Bit SSL Checkout
+              Merchant / Legal Entity: <span className="text-slate-400 font-semibold">TRANSED LLP</span> • Powered by{' '}
+              <a href="https://thescicoach.in" target="_blank" rel="noopener noreferrer" className="text-amber-400 font-bold hover:underline">
+                TheSCI Coach (thescicoach.in)
+              </a>{' '}
+              — A Product of <strong className="text-slate-300">The SCI SolCielo Innovacion Pvt. Ltd.</strong> (
+              <a href="https://thesci.co.in" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:underline">
+                thesci.co.in
+              </a>{' '}
+              |{' '}
+              <a href="https://thesci.co" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:underline">
+                thesci.co
+              </a>
+              )
             </div>
           </div>
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center text-slate-400">

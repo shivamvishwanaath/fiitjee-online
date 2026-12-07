@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useAdminAuth } from '../hooks/useAdminAuth';
 import { AdminBreadcrumbs } from './AdminBreadcrumbs';
+import { establishBhubaneswarSsoSession } from '../utils/bhubaneswarSso';
 
 interface AdminNavbarProps {
   onOpenMobileMenu?: () => void;
@@ -159,6 +160,30 @@ export const AdminNavbar: React.FC<AdminNavbarProps> = ({
         )}
 
         <div className="h-4 w-px bg-slate-200 hidden sm:block"></div>
+
+        {/* 1-Click Launch for the New FIITJEE Bhubaneswar 12-Suite Campus OS */}
+        {(centre?.id === 'bhubaneswar' || canSwitchCentres) && (
+          <a
+            href="/bhubaneswar/bi/executive"
+            onClick={async (e) => {
+              e.preventDefault();
+              await establishBhubaneswarSsoSession(user, {
+                role: 'owner',
+                email: user?.email || 'fiitjee.bhubaneswar@fiitjee.online',
+                name:
+                  user?.email === 'shivam.strive@gmail.com'
+                    ? 'Shivam (Developer & Superadmin)'
+                    : 'FIITJEE Bhubaneswar Centre Admin [73]',
+              });
+              window.location.href = '/bhubaneswar/bi/executive';
+            }}
+            className="inline-flex items-center gap-1.5 bg-[#002147] hover:bg-slate-900 text-[#FFCC00] px-3 py-1.5 rounded-full text-xs font-black transition-colors shadow-xs border border-[#ED1C24]"
+            title="Launch TheSCI Coach — FIITJEE Bhubaneswar 12-Suite OS (/bhubaneswar)"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#FFCC00]" />
+            <span>TheSCI Coach • Bhubaneswar OS</span>
+          </a>
+        )}
 
         {/* View Public Site */}
         <a

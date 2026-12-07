@@ -148,22 +148,45 @@ export const PaymentStep: React.FC<PaymentStepProps> = ({
       return;
     }
 
-    // Live Cashfree Checkout Integration (Powered by Cloudflare Worker at edge)
-    const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://fiitjee-cashfree-api.shivam-strive.workers.dev').replace(/\/$/, '');
+    // Live Cashfree Checkout Integration (Serverbyt Backend api.fiitjee.online + Cloudflare Worker fallback)
+    const SERVERBYT_API = 'https://api.fiitjee.online';
+    const WORKER_API = (import.meta.env.VITE_API_URL || 'https://fiitjee-cashfree-api.shivam-strive.workers.dev').replace(/\/$/, '');
+    let API_BASE_URL = SERVERBYT_API;
     try {
-      // 1. Create order on Cashfree via server / Cloudflare Worker endpoint
-      const response = await fetch(`${API_BASE_URL}/api/create-cashfree-order`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          orderAmount: payableFee,
-          studentName,
-          studentEmail,
-          studentPhone,
-          orderId,
-          returnUrl: window.location.protocol === 'https:' ? window.location.href : 'https://fiitjee.online/student/dashboard'
-        })
+      const orderReqBody = JSON.stringify({
+        orderAmount: payableFee,
+        studentName,
+        studentEmail,
+        studentPhone,
+        orderId,
+        returnUrl: window.location.protocol === 'https:' ? window.location.href : 'https://fiitjee.online/student/dashboard'
       });
+
+      // 1. Create order on Cashfree via Serverbyt Backend (api.fiitjee.online), falling back to Cloudflare Worker
+      let response: Response;
+      try {
+        response = await fetch(`${SERVERBYT_API}/api/create-cashfree-order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: orderReqBody
+        });
+        const ct = response.headers.get('content-type') || '';
+        if (!response.ok || !ct.includes('application/json')) {
+          API_BASE_URL = WORKER_API;
+          response = await fetch(`${WORKER_API}/api/create-cashfree-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: orderReqBody
+          });
+        }
+      } catch {
+        API_BASE_URL = WORKER_API;
+        response = await fetch(`${WORKER_API}/api/create-cashfree-order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: orderReqBody
+        });
+      }
 
       const orderData = await response.json();
 

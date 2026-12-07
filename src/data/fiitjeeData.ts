@@ -575,31 +575,31 @@ export const CBT_SAMPLE_QUESTIONS: CbtQuestion[] = [
 
 export const NOTICES: Notice[] = [
   {
-    id: 'n-big-bang',
-    date: '31 Aug 2026',
-    title: 'Registration Open: Big Bang Edge Test — 11th & 18th Oct 2026 | Class V–XI | Offline & Proctored Online | Bhubaneswar · Ranchi · Dwarka · Hyderabad',
+    id: 'n-ftre-2026',
+    date: 'Nov 2026',
+    title: 'Registration Open: FTRE 2026 (FIITJEE Talent Reward Exam) — 13th & 27th December 2026 (Sundays) | Class V–XI | Offline & Proctored Online | Bhubaneswar · Ranchi · Dwarka · Hyderabad',
     category: 'Exam Date',
     isUrgent: true,
-    linkText: 'Register for Big Bang',
+    linkText: 'Register for FTRE 2026',
     linkAction: 'open-big-bang-modal'
   },
   {
     id: 'n-1',
-    date: '28 Aug 2026',
-    title: 'FTRE 2026-27 (FIITJEE Talent Reward Exam): Registration Open for Class V, VI, VII, VIII, IX, X & XI with up to 100% Tuition Fee Waiver.',
+    date: 'Nov 2026',
+    title: 'FTRE 2026 Exclusive Benefits: Win Cash Scholarships & up to 100% Tuition Fee Waiver for 2027 Classroom / Integrated School / Live Online Programs. Last Date: 25th Dec 2026.',
     category: 'Scholarship',
     isUrgent: true,
-    linkText: 'Register for FTRE',
-    linkAction: 'open-ftre-modal'
+    linkText: 'View FTRE Details',
+    linkAction: '/fiitjee-admission-test-details'
   },
   {
     id: 'n-2',
-    date: '26 Aug 2026',
-    title: 'Admit Card released for All India Admission Test & Big Bang Edge Test (Offline CBT & Online Proctored).',
+    date: 'Nov 2026',
+    title: 'Instant Official Hall Ticket & Tax Invoice generated immediately on FTRE 2026 registration across Bhubaneswar, Dwarka, Ranchi & Hyderabad centres.',
     category: 'Admit Card',
     isUrgent: true,
-    linkText: 'Download Admit Card',
-    linkAction: 'open-ftre-modal'
+    linkText: 'Register & Get Admit Card',
+    linkAction: 'open-big-bang-modal'
   },
   {
     id: 'n-3',

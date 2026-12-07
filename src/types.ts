@@ -105,6 +105,12 @@ export interface ExamRegistration {
   id?: string;
   examId: string;
   examYear: string;
+  examName?: string;
+  examDuration?: string;
+  examTiming?: string;
+  reportingTime?: string;
+  venueName?: string;
+  venueAddress?: string;
   studentName: string;
   parentName: string;
   currentClass: string;

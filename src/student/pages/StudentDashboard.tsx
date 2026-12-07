@@ -161,7 +161,7 @@ export const StudentDashboard: React.FC = () => {
   const [activeFilterCentreId, setActiveFilterCentreId] = useState<string>('bhubaneswar');
   const [centreExams, setCentreExams] = useState<CentreExamConfig[]>([]);
   const [loadingCentreExams, setLoadingCentreExams] = useState<boolean>(true);
-  const [selectedRegisterExamId, setSelectedRegisterExamId] = useState<string>('big-bang-edge-test');
+  const [selectedRegisterExamId, setSelectedRegisterExamId] = useState<string>('ftre-2026');
 
   useEffect(() => {
     if (student?.preferredCentreId) {
@@ -932,7 +932,7 @@ export const StudentDashboard: React.FC = () => {
                 className="px-4 py-1.5 bg-[#ED1C24] hover:bg-[#d6171e] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ring-2 ring-[#ED1C24]/30 ring-offset-1 ring-offset-white hover:ring-[#ED1C24]/60"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Register for Big Bang 2026</span>
+                <span>Register for FTRE 2026</span>
               </button>
             )}
           </div>
@@ -1141,7 +1141,7 @@ export const StudentDashboard: React.FC = () => {
                         onClick={() => setIsBigBangModalOpen(true)}
                         className="px-4 py-2 bg-[#ED1C24] text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer"
                       >
-                        Register for Big Bang 2026
+                        Register for FTRE 2026
                       </button>
                     </div>
                   ) : (
@@ -1152,7 +1152,7 @@ export const StudentDashboard: React.FC = () => {
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
                                 <span className="text-[10px] font-black uppercase tracking-wider text-[#ED1C24] bg-red-50 px-2.5 py-0.5 rounded-full border border-red-200">
-                                  {reg.examId === 'ftre_2026' ? 'FIITJEE FTRE' : 'Big Bang Edge Test 2026'}
+                                  {reg.examName || ((reg.examId?.toLowerCase().includes('ftre') || reg.testDate?.toLowerCase().includes('december 2026') || reg.testDate?.toLowerCase().includes('january 2027')) ? 'FIITJEE FTRE 2026' : 'Big Bang Edge Test 2026')}
                                 </span>
                                 <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -1322,7 +1322,7 @@ export const StudentDashboard: React.FC = () => {
                   <div>
                     <h3 className="font-extrabold text-[#002147] text-lg">No Exam Registrations on File</h3>
                     <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                      You have not registered for any FIITJEE admission tests yet. Register today for the Big Bang Edge Test 2026 to benchmark your rank nationally.
+                      You have not registered for any FIITJEE admission tests yet. Register today for FTRE 2026 (13th &amp; 27th December 2026) to benchmark your rank nationally.
                     </p>
                   </div>
                   <button
@@ -1330,7 +1330,7 @@ export const StudentDashboard: React.FC = () => {
                     className="px-6 py-2.5 bg-[#ED1C24] hover:bg-[#d6171e] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all inline-flex items-center gap-2 cursor-pointer shadow-md"
                   >
                     <Sparkles className="w-4 h-4" />
-                    <span>Register for Big Bang 2026</span>
+                    <span>Register for FTRE 2026</span>
                   </button>
                 </div>
               ) : (
@@ -1345,7 +1345,7 @@ export const StudentDashboard: React.FC = () => {
                         <div className="space-y-4">
                           <div className="flex items-center justify-between flex-wrap gap-2">
                             <span className="bg-red-50 text-[#ED1C24] border border-red-200 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full">
-                              {reg.examId === 'ftre_2026' ? 'FIITJEE FTRE 2026' : 'Big Bang Edge Test 2026'}
+                              {reg.examName || ((reg.examId?.toLowerCase().includes('ftre') || reg.testDate?.toLowerCase().includes('december 2026') || reg.testDate?.toLowerCase().includes('january 2027')) ? 'FIITJEE FTRE 2026' : 'Big Bang Edge Test 2026')}
                             </span>
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -1534,7 +1534,7 @@ export const StudentDashboard: React.FC = () => {
                   <div>
                     <h3 className="font-extrabold text-[#002147] text-lg">No Hall Tickets Available</h3>
                     <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-                      Hall tickets are generated instantly upon exam registration. Register for Big Bang Edge Test 2026 to obtain your official hall ticket.
+                      Hall tickets are generated instantly upon exam registration. Register for FTRE 2026 (13th &amp; 27th December 2026) to obtain your official hall ticket.
                     </p>
                   </div>
                   <button
@@ -1563,7 +1563,9 @@ export const StudentDashboard: React.FC = () => {
                               </span>
                               <div>
                                 <span className="text-[10px] font-black uppercase tracking-wider text-[#ED1C24]">Official Admit Card</span>
-                                <div className="text-sm font-black text-[#002147]">Big Bang Edge Test 2026</div>
+                                <div className="text-sm font-black text-[#002147]">
+                                  {reg.examName || ((reg.examId?.toLowerCase().includes('ftre') || reg.testDate?.toLowerCase().includes('december 2026') || reg.testDate?.toLowerCase().includes('january 2027')) ? 'FIITJEE FTRE 2026' : 'Big Bang Edge Test 2026')}
+                                </div>
                               </div>
                             </div>
                             <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase flex items-center gap-1">
@@ -1704,7 +1706,7 @@ export const StudentDashboard: React.FC = () => {
                   <Award className="w-12 h-12 text-slate-300 mx-auto" />
                   <h3 className="font-extrabold text-[#002147] text-base">No Exam Registrations Found</h3>
                   <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                    Scorecards are linked to your official roll number. Register for Big Bang Edge Test 2026 to benchmark your rank.
+                    Scorecards are linked to your official roll number. Register for FTRE 2026 to benchmark your rank.
                   </p>
                 </div>
               ) : (
@@ -1724,7 +1726,7 @@ export const StudentDashboard: React.FC = () => {
                               Diagnostic Assessment Result
                             </span>
                             <h3 className="text-lg font-black text-[#002147] mt-1 uppercase">
-                              Big Bang Edge Test 2026 Scorecard
+                              {reg.examName ? `${reg.examName} Scorecard` : ((reg.examId?.toLowerCase().includes('ftre') || reg.testDate?.toLowerCase().includes('december 2026') || reg.testDate?.toLowerCase().includes('january 2027')) ? 'FTRE 2026 Scorecard' : 'Big Bang Edge Test 2026 Scorecard')}
                             </h3>
                             <div className="text-xs text-slate-500 font-mono mt-0.5">
                               Roll: <strong className="text-slate-800">{reg.rollNo}</strong> • Slot: {reg.testDate}
@@ -1865,7 +1867,7 @@ export const StudentDashboard: React.FC = () => {
                                 Results Scheduled Post-Evaluation
                               </h4>
                               <p className="text-xs text-slate-600 leading-relaxed">
-                                Evaluation for Big Bang Edge Test 2026 takes place after test completion on 11th & 18th October 2026. Your official marks, All India Rank (AIR), and scholarship voucher will be automatically published here.
+                                Evaluation for FTRE 2026 takes place post-examination (Results declared on 10th January 2027). Your official marks, All India Rank (AIR), and scholarship voucher will be automatically published here.
                               </p>
                             </div>
                             <div className="pt-2">
@@ -2519,7 +2521,7 @@ export const StudentDashboard: React.FC = () => {
                               <Calendar className="w-4 h-4 text-[#ED1C24] shrink-0 mt-0.5" />
                               <div>
                                 <span className="font-bold text-slate-800">Test Dates: </span>
-                                <span>{exam.testDates?.join(' · ') || '11th & 18th October 2026'}</span>
+                                <span>{exam.testDates?.join(' · ') || '13th & 27th December 2026 (Sundays)'}</span>
                               </div>
                             </div>
 
@@ -2728,6 +2730,25 @@ export const StudentDashboard: React.FC = () => {
               </div>
             </div>
           )}
+
+          <footer className="mt-10 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+            <span>FIITJEE Candidate &amp; Student Portal</span>
+            <span>
+              Powered by{' '}
+              <a href="https://thescicoach.in" target="_blank" rel="noopener noreferrer" className="font-bold text-[#002147] hover:underline">
+                TheSCI Coach (thescicoach.in)
+              </a>{' '}
+              • Parent Company: <strong className="text-[#002147]">The SCI SolCielo Innovacion Pvt. Ltd.</strong> (
+              <a href="https://thesci.co.in" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                thesci.co.in
+              </a>{' '}
+              |{' '}
+              <a href="https://thesci.co" target="_blank" rel="noopener noreferrer" className="hover:underline">
+                thesci.co
+              </a>
+              )
+            </span>
+          </footer>
 
         </main>
       </div>

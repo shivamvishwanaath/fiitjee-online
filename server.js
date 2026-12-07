@@ -126,6 +126,11 @@ app.get('/api/health', (req, res) => {
 const distPath = path.join(__dirname, 'dist');
 app.use(express.static(distPath));
 
+// Route /bhubaneswar and /bhubaneswar/* to FIITJEE Bhubaneswar 12-Suite Campus OS
+app.get(['/bhubaneswar', '/bhubaneswar/*'], (req, res) => {
+  res.sendFile(path.join(distPath, 'bhubaneswar', 'index.html'));
+});
+
 // Fallback to index.html for SPA routing
 app.get('*', (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));

@@ -16,7 +16,11 @@ export const BigBangFloatingBar: React.FC<BigBangFloatingBarProps> = ({
 
   // Hide on details page, if dismissed, if countdown expired, or if modal is active
   if (isDismissed || isExpired || isBigBangModalOpen) return null;
-  if (window.location.pathname === '/fiitjee-admission-test-details') return null;
+  if (
+    window.location.pathname === '/fiitjee-admission-test-details' ||
+    window.location.pathname === '/ftre-2026' ||
+    window.location.pathname === '/ftre'
+  ) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#002147] text-white border-t-2 border-[#ED1C24] py-3.5 px-4 shadow-xl flex items-center justify-between transition-all duration-300 animate-in slide-in-from-bottom-5">
@@ -32,15 +36,15 @@ export const BigBangFloatingBar: React.FC<BigBangFloatingBarProps> = ({
           </span>
           <div>
             <h4 className="text-xs font-black uppercase text-white tracking-wider flex items-center gap-1.5 justify-center md:justify-start">
-              FIITJEE Big Bang Edge Test 2026
+              FIITJEE Talent Reward Exam (FTRE 2026) — 13th &amp; 27th Dec 2026
             </h4>
-            <p className="text-[10px] text-slate-400 font-bold hidden md:block">Scholarship cum Diagnostic Exam for Class V–XI</p>
+            <p className="text-[10px] text-slate-400 font-bold hidden md:block">Cash Scholarships &amp; up to 100% Fee Waiver · Class V–XI · Offline &amp; Proctored Online</p>
           </div>
         </div>
 
         {/* Center: Monospace Countdown */}
         <div className="flex items-center gap-2">
-          <span className="text-[9px] font-black uppercase tracking-wider text-slate-400">Slots close in:</span>
+          <span className="text-[9px] font-black uppercase tracking-wider text-slate-400">Exam in:</span>
           <div className="font-mono text-xs sm:text-sm font-black text-amber-300 flex items-center gap-0.5 bg-black/30 px-2.5 py-1 rounded-md border border-white/5">
             <span>{String(days).padStart(2, '0')}d</span>
             <span className="text-slate-500">:</span>

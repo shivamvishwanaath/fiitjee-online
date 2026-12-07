@@ -22,9 +22,40 @@ export const OfficialHallTicket: React.FC<OfficialHallTicketProps> = ({
   const formattedRoll = formatRegistrationNumber(registration.rollNo);
   const sid = registration.sid || generateSID(registration.rollNo);
   const invoiceNo = registration.invoiceNo || generateInvoiceNumber(centre, registration.rollNo);
-  const invoiceDate = registration.invoiceDate || (registration.registeredAt ? registration.registeredAt.split('T')[0] : '11-10-2026');
+  const invoiceDate = registration.invoiceDate || (registration.registeredAt ? registration.registeredAt.split('T')[0] : '2026-12-27');
   const paymentRef = registration.paymentRef || (registration.cashfreePaymentId ? `CF-${registration.cashfreePaymentId}` : `${centre.numericCode}/ADM-${formattedRoll.replace(/\s+/g, '').slice(-4)}`);
   const schedule = getExamScheduleForClass(registration.currentClass);
+
+  const isHistoricalBbet =
+    (registration.examId?.toLowerCase().includes('big-bang') || registration.examId?.toLowerCase().includes('big_bang')) &&
+    !(registration.testDate?.toLowerCase().includes('december 2026') || registration.testDate?.toLowerCase().includes('january 2027'));
+
+  const customExamName = registration.examName?.trim();
+  const examCodeTag = registration.examId
+    ? registration.examId.toUpperCase()
+    : isHistoricalBbet ? 'BBE-2026' : 'FTRE-2026';
+
+  const programDisplay = customExamName
+    ? `${customExamName.toUpperCase()} - Diagnostic & Scholarship Assessment for ${registration.currentClass} [${examCodeTag}]`
+    : isHistoricalBbet
+      ? `BIG BANG EDGE TEST 2026 - National Scholastic Assessment for ${registration.currentClass} [BBE-2026]`
+      : `FIITJEE TALENT REWARD EXAM (FTRE 2026) - National Diagnostic & Scholarship Test for ${registration.currentClass} [FTRE-2026]`;
+
+  const testTypeDisplay = customExamName
+    ? customExamName
+    : isHistoricalBbet
+      ? 'Big Bang Edge Test 2026'
+      : 'FIITJEE Talent Reward Exam (FTRE 2026)';
+
+  const venueDisplay = registration.venueName
+    ? `${registration.venueName}${registration.venueAddress ? `, ${registration.venueAddress}` : ''}`
+    : (centre.id === 'ranchi' && registration.rollNo?.includes('45850')
+      ? 'Ranchi- FIITJEE, Samraddhi Complex, Ground Floor, South Office Para, Doranda, Ranchi - 834002 [850]'
+      : centre.testCentreDisplay);
+
+  const durationDisplay = registration.examDuration || '3 Hours';
+  const timingDisplay = registration.examTiming || '10:00 AM to 01:00 PM';
+  const reportingDisplay = registration.reportingTime || '09:15 AM (45 Minutes Before Examination)';
 
   // Address fallback without mock data
   const fullAddress = registration.address || 
@@ -86,7 +117,7 @@ export const OfficialHallTicket: React.FC<OfficialHallTicketProps> = ({
             <span className="text-amber-600 font-extrabold text-[8px]">✓</span> Verified Authentic
           </div>
           <div className="text-gray-600 text-[6px]">Digitally signed by DS TRANSED LLP</div>
-          <div className="text-gray-500 text-[6px]">Date: 2026.10.11 16:08:48 +05:30</div>
+          <div className="text-gray-500 text-[6px]">Date: {invoiceDate} +05:30</div>
           <div className="font-bold text-gray-800 text-[7px] mt-0.5">Signature</div>
         </div>
       </div>
@@ -140,18 +171,14 @@ export const OfficialHallTicket: React.FC<OfficialHallTicketProps> = ({
           <tr className="border-b border-black">
             <td className="p-1 font-bold border-r border-black bg-gray-50">Program Opted for</td>
             <td className="p-1 font-semibold">
-              BIG BANG EDGE TEST 2026 - National Scholastic Assessment for {registration.currentClass} [BBE-2026]
+              {programDisplay}
             </td>
           </tr>
           <tr className="border-b border-black">
             <td className="p-1 font-bold border-r border-black bg-gray-50">Test Centre</td>
             <td className="p-1">
               {registration.testMode === 'Offline' ? (
-                <span>
-                  {centre.id === 'ranchi' && registration.rollNo?.includes('45850')
-                    ? 'Ranchi- FIITJEE, Samraddhi Complex, Ground Floor, South Office Para, Doranda, Ranchi - 834002 [850]'
-                    : centre.testCentreDisplay}
-                </span>
+                <span>{venueDisplay}</span>
               ) : (
                 <span className="font-semibold text-purple-900">
                   PROCTORED ONLINE TESTING HUB — Test from home via secure link emailed to {registration.email} [ONLINE-001]
@@ -174,17 +201,17 @@ export const OfficialHallTicket: React.FC<OfficialHallTicketProps> = ({
           <tr className="border-b border-black">
             <td className="p-1 font-bold border-r border-black bg-gray-50">Exam Schedule</td>
             <td className="p-1 font-medium">
-              <div>Test Duration : 3 Hours</div>
-              <div>Test Timing : 10:00 AM to 01:00 PM</div>
+              <div>Test Duration : {durationDisplay}</div>
+              <div>Test Timing : {timingDisplay}</div>
             </td>
           </tr>
           <tr className="border-b border-black">
             <td className="p-1 font-bold border-r border-black bg-gray-50">Reporting Time</td>
-            <td className="p-1 font-bold text-red-700">09:15 AM (45 Minutes Before Examination)</td>
+            <td className="p-1 font-bold text-red-700">{reportingDisplay}</td>
           </tr>
           <tr className="border-b border-black">
             <td className="p-1 font-bold border-r border-black bg-gray-50">Type of Test</td>
-            <td className="p-1">Big Bang Edge Test 2026</td>
+            <td className="p-1">{testTypeDisplay}</td>
           </tr>
           <tr className="border-b border-black">
             <td className="p-1 font-bold border-r border-black bg-gray-50">Registration Time</td>

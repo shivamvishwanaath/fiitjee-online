@@ -51,18 +51,18 @@ function AppContent() {
   const isHallTicketRoute = location.pathname.startsWith('/hall-ticket') || location.pathname.startsWith('/print-hall-ticket');
   const isStandaloneRoute = isAdminRoute || isHallTicketRoute || isStudentRoute;
 
-  // Auto-open Big Bang Registration modal if URL has ?openBigBang=true
+  // Auto-open FTRE 2026 Registration modal if URL has ?openBigBang=true or ?openFtre=true
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    if (params.get('openBigBang') === 'true') {
+    if (params.get('openBigBang') === 'true' || params.get('openFtre') === 'true') {
       setIsBigBangModalOpen(true);
     }
   }, [location.search]);
 
-  // Trigger Big Bang Popup automatically after splash screen exits (only on public pages)
+  // Trigger FTRE 2026 Announcement Popup automatically after splash screen exits (only on public pages)
   useEffect(() => {
     if (!isSplashScreenOpen && !isStandaloneRoute) {
-      const hasSeenPopup = localStorage.getItem('bigbang_popup_seen');
+      const hasSeenPopup = localStorage.getItem('ftre_2026_popup_seen');
       if (!hasSeenPopup) {
         setIsBigBangPopupOpen(true);
       }
@@ -78,8 +78,13 @@ function AppContent() {
           if (data.programs) PROGRAMS.splice(0, PROGRAMS.length, ...data.programs);
           if (data.toppers) TOPPERS.splice(0, TOPPERS.length, ...data.toppers);
           if (data.centers) CENTERS.splice(0, CENTERS.length, ...data.centers);
-          if (data.notices) NOTICES.splice(0, NOTICES.length, ...data.notices);
-          if (data.admission_exams) ADMISSION_EXAMS.splice(0, ADMISSION_EXAMS.length, ...data.admission_exams);
+          // Only sync RTDB notices/exams if they are already updated to FTRE 2026 (ignore archived Oct 2026 BBET cache)
+          if (Array.isArray(data.notices) && data.notices.some((n: any) => String(n?.id || '').includes('ftre-2026'))) {
+            NOTICES.splice(0, NOTICES.length, ...data.notices);
+          }
+          if (Array.isArray(data.admission_exams) && data.admission_exams.some((e: any) => e?.id === 'ftre-2026')) {
+            ADMISSION_EXAMS.splice(0, ADMISSION_EXAMS.length, ...data.admission_exams);
+          }
           console.log("Synced live results, programs and centres from cloud database!");
           setDbLoaded(prev => !prev); // Trigger re-render
         }
@@ -115,9 +120,9 @@ function AppContent() {
     }
   };
 
-  const handleOpenFtre = (programId?: string) => {
-    setSelectedProgramId(programId);
-    setIsFtreModalOpen(true);
+  const handleOpenFtre = (_programId?: string) => {
+    setSelectedBigBangCenter(undefined);
+    setIsBigBangModalOpen(true);
   };
 
   const [selectedBigBangCenter, setSelectedBigBangCenter] = useState<string | undefined>(undefined);
@@ -443,14 +448,42 @@ function AppContent() {
 
         <Route path="/fiitjee-admission-test-details" element={
           <SEOWrapper
-            title="Big Bang Edge Test 2026 Details | FIITJEE Admission Test"
-            description="Detailed info regarding exam schedules, eligible classes, test centers, and modes for the Big Bang Edge Test 2026."
-            canonical="https://fiitjee-online.web.app/fiitjee-admission-test-details"
+            title="FTRE 2026 Details (FIITJEE Talent Reward Exam) | 13th & 27th December 2026"
+            description="Complete FTRE 2026 brochure details, Exam Dates 13th & 27th December 2026, Class V–XI schedule, syllabus, fees & scholarships."
+            canonical="https://fiitjee.online/fiitjee-admission-test-details"
           >
             <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
               <AdmissionTestDetails
-                onOpenBigBangModal={() => handleOpenBigBang()}
-                onOpenFtreModal={() => handleOpenFtre()}
+                onOpenBigBangModal={(center) => handleOpenBigBang(center)}
+                onOpenFtreModal={() => handleOpenBigBang()}
+              />
+            </main>
+          </SEOWrapper>
+        } />
+        <Route path="/ftre-2026" element={
+          <SEOWrapper
+            title="FTRE 2026 — FIITJEE Talent Reward Exam | 13th & 27th December 2026"
+            description="Register for FTRE 2026 (13th & 27th December 2026). Cash Scholarships & up to 100% Tuition Fee Waivers for Class V–XI across Offline & Proctored Online modes."
+            canonical="https://fiitjee.online/ftre-2026"
+          >
+            <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <AdmissionTestDetails
+                onOpenBigBangModal={(center) => handleOpenBigBang(center)}
+                onOpenFtreModal={() => handleOpenBigBang()}
+              />
+            </main>
+          </SEOWrapper>
+        } />
+        <Route path="/ftre" element={
+          <SEOWrapper
+            title="FTRE 2026 — FIITJEE Talent Reward Exam | 13th & 27th December 2026"
+            description="Register for FTRE 2026 (13th & 27th December 2026). Cash Scholarships & up to 100% Tuition Fee Waivers for Class V–XI across Offline & Proctored Online modes."
+            canonical="https://fiitjee.online/ftre"
+          >
+            <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <AdmissionTestDetails
+                onOpenBigBangModal={(center) => handleOpenBigBang(center)}
+                onOpenFtreModal={() => handleOpenBigBang()}
               />
             </main>
           </SEOWrapper>
@@ -506,15 +539,15 @@ function AppContent() {
             </button>
 
             <button
-              onClick={() => handleOpenFtre()}
+              onClick={() => handleOpenBigBang()}
               className="bg-[#ED1C24] hover:bg-[#d6171e] text-white px-4 py-3 rounded-full shadow-2xl hover:shadow-red-500/40 transition-all flex items-center gap-2 cursor-pointer font-black text-xs uppercase tracking-wider border-2 border-white/40"
             >
               <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>Apply for FTRE 2026-27</span>
+              <span>Register for FTRE 2026</span>
             </button>
           </div>
 
-          {/* Persistent Floating Bottom Big Bang Action Bar */}
+          {/* Persistent Floating Bottom FTRE 2026 Action Bar */}
           <BigBangFloatingBar
             onOpenBigBangModal={() => handleOpenBigBang()}
             isBigBangModalOpen={isBigBangModalOpen}
@@ -524,15 +557,15 @@ function AppContent() {
           <SplashScreen
             isOpen={isSplashScreenOpen}
             onClose={() => setIsSplashScreenOpen(false)}
-            onOpenFtreModal={() => handleOpenFtre()}
-            onOpenEnquiryModal={() => handleOpenEnquiry('FTRE Counseling')}
+            onOpenFtreModal={() => handleOpenBigBang()}
+            onOpenEnquiryModal={() => handleOpenEnquiry('FTRE 2026 Counseling')}
           />
 
           <BigBangPopup
             isOpen={isBigBangPopupOpen}
             onClose={() => {
               setIsBigBangPopupOpen(false);
-              localStorage.setItem('bigbang_popup_seen', 'true');
+              localStorage.setItem('ftre_2026_popup_seen', 'true');
             }}
             onOpenBigBangModal={() => handleOpenBigBang()}
           />
